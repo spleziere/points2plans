@@ -326,8 +326,13 @@ dialog.mail[open]{animation:mail-in .28s cubic-bezier(.2,.8,.2,1)}
 .mail-link svg{width:16px; height:16px; flex:none; color:var(--mute)}
 .mail-link input{border:0; background:transparent; color:var(--ink); font:inherit; font-size:.9rem; padding:.7rem 0; width:100%; outline:none; min-width:0}
 .mail-foot{display:flex; align-items:center; justify-content:space-between; gap:var(--s0); padding:var(--s0) 1.1rem; flex-wrap:wrap}
-.mail-foot p{margin:0; font-size:.75rem; color:var(--mute); max-width:36ch}
-.mail-foot p a{color:inherit}
+.mail-consent{display:flex; align-items:flex-start; gap:.55rem; margin:0; font-size:.75rem; line-height:1.45; color:var(--mute); max-width:44ch; cursor:pointer}
+.mail-consent input{flex:none; width:16px; height:16px; margin:.05rem 0 0; accent-color:var(--accent); cursor:pointer}
+.mail-consent a{color:inherit}
+.mail-prog{display:flex; flex-direction:column; gap:.35rem; padding:.7rem 1.1rem 0}
+.mail-prog .bar{height:6px; border-radius:3px; background:var(--rule); overflow:hidden}
+.mail-prog .bar i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.mail-prog span{font-family:var(--f-mono); font-size:.7rem; color:var(--mute)}
 .mail-err{margin:0; padding:.7rem 1.1rem 0; color:#C4321F; font-size:.875rem}
 :root[data-theme="dark"] .mail-err{color:#FF7A66}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .mail-err{color:#FF7A66} }
@@ -514,7 +519,7 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
     <div><span class="label">Lieferzeit</span><strong>48 h</strong></div>
     <div><span class="label">Genauigkeit</span><strong>±30 mm</strong></div>
     <div><span class="label">Ab</span><strong>0,60 €/m²</strong></div>
-    <div><span class="label">Rechenzentrum</span><strong>Frankfurt</strong></div>
+    <div><span class="label">Speicherort</span><strong>EU</strong></div>
   </div>
 
   <!-- Upload -->
@@ -534,13 +539,13 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
           </svg>
           <h3>Punktwolke hier ablegen</h3>
           <p>oder klicken. Es öffnet sich Ihr Anfrage-Postfach.</p>
-          <div class="chips"><span class="chip">.PLY</span><span class="chip">.OBJ</span><span class="chip">Anhang bis 10 MB</span></div>
+          <div class="chips"><span class="chip">.PLY</span><span class="chip">.OBJ</span><span class="chip">.ZIP</span><span class="chip">bis 20 GB</span></div>
         </label>
         <div class="ways">
-          <div class="way"><strong>Bis 10 MB</strong><span>Datei direkt an die Anfrage anhängen.</span></div>
-          <div class="way"><strong>Größere Scans</strong><span>Link von WeTransfer, Dropbox oder Google Drive einfügen.</span></div>
+          <div class="way"><strong>Bis 20 GB</strong><span>Datei direkt hier hochladen, mit Fortschrittsanzeige.</span></div>
+          <div class="way"><strong>Lieber per Link?</strong><span>Link von WeTransfer, Dropbox oder Google Drive einfügen.</span></div>
         </div>
-        <p class="note">Wir melden uns innerhalb eines Werktags mit Festpreis und Liefertermin. Ihre Daten löschen wir 30 Tage nach der Lieferung.</p>
+        <p class="note">Wir melden uns innerhalb eines Werktags mit Festpreis und Liefertermin. Hochgeladene Scans löschen wir automatisch nach 6 Monaten.</p>
       </div>
 
       <form class="cfg" id="cfg" novalidate>
@@ -748,7 +753,7 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
           <dt>Zeichengenauigkeit</dt><dd>±30 mm</dd>
           <dt>Koordinatensystem</dt><dd>lokal · ETRS89 / UTM</dd>
           <dt>Raumbuch</dt><dd>CSV · DIN 277</dd>
-          <dt>Datenhaltung</dt><dd>Frankfurt · DSGVO</dd>
+          <dt>Datenhaltung</dt><dd>EU · DSGVO</dd>
         </dl>
       </div>
     </div>
@@ -802,19 +807,21 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
       </div>
       <div class="mail-att">
         <label class="att-drop" id="att-drop" for="att-in">
-          <input type="file" id="att-in" name="attachment" accept=".ply,.obj" multiple>
+          <input type="file" id="att-in" name="attachment" accept=".ply,.obj,.mtl,.jpg,.jpeg,.png,.zip" multiple>
           <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M15.5 7.5 8.6 14.4a2 2 0 0 1-2.8-2.8l7.4-7.4a3.4 3.4 0 0 1 4.8 4.8l-7.6 7.6a4.8 4.8 0 0 1-6.8-6.8L10 3.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-          <span>Punktwolke anhängen<small>.PLY · .OBJ · zusammen bis 10 MB</small></span>
+          <span>Punktwolke anhängen<small>.PLY · .OBJ mit .MTL und .JPG · .ZIP · mehrere Dateien möglich</small></span>
         </label>
         <ul class="att-list" id="att-list"></ul>
         <div class="mail-link">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 0 1-4-4L5 7.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-          <input id="m-link" name="link" type="url" inputmode="url" placeholder="Größere Datei? Link von WeTransfer, Dropbox oder Google Drive" aria-label="Link zur Punktwolke">
+          <input id="m-link" name="link" type="url" inputmode="url" placeholder="Oder Link von WeTransfer, Dropbox oder Google Drive" aria-label="Link zur Punktwolke">
         </div>
       </div>
+      <div class="mail-prog" id="mail-prog" hidden><div class="bar"><i id="mail-bar"></i></div><span id="mail-prog-t" aria-live="polite"></span></div>
       <p class="mail-err" id="mail-err" role="alert" hidden></p>
       <div class="mail-foot">
-        <p>Mit dem Senden stimmen Sie der Verarbeitung Ihrer Angaben gemäß unserer <a href="datenschutz.html">Datenschutzerklärung</a> zu.</p>
+        <label class="mail-consent"><input type="checkbox" id="m-consent" name="Datenschutz" value="gelesen und einverstanden" required>
+          <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen. Meine Angaben und Dateien werden nur für diese Anfrage genutzt und spätestens nach 6 Monaten gelöscht.</span></label>
         <button class="btn accent" type="submit" id="mail-send"><span id="mail-send-t">Anfrage senden</span>
           <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7h10M8 3.5 11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         </button>
@@ -875,9 +882,13 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
    Nach der Aktivierung schickt FormSubmit eine Zeichenfolge per E-Mail.
    Hier eintragen als "https://formsubmit.co/DIE-ZEICHENFOLGE".
    So steht Ihre E-Mail-Adresse nicht im öffentlichen Code.
+   uploadEndpoint: Adresse des Cloudflare-Upload-Workers (upload-worker/),
+   z. B. "https://points2plans-upload.DEIN-NAME.workers.dev".
+   Leer = alter Weg: Anhänge bis 10 MB direkt über FormSubmit.
    ============================================================ */
 const P2P_CONFIG = {
-  formEndpoint: "https://formsubmit.co/423906b588bb55007b823d5a3c81e8de"
+  formEndpoint: "https://formsubmit.co/423906b588bb55007b823d5a3c81e8de",
+  uploadEndpoint: "https://points2plans-upload.spleziere.workers.dev"
 };
 (() => {
   const I = window.P2P_I18N;
@@ -1156,7 +1167,8 @@ const P2P_CONFIG = {
   { const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear(); }
   const $ = id => document.getElementById(id);
   const fmtSize = b => b > 1e9 ? num(b/1e9,2)+' GB' : b > 1e6 ? num(b/1e6,1)+' MB' : num(Math.max(b,1000)/1e3,0)+' KB';
-  const MAX = 10 * 1024 * 1024;
+  const BIG = !!P2P_CONFIG.uploadEndpoint;
+  const MAX = BIG ? 20 * 1024 ** 3 : 10 * 1024 * 1024; // je Datei (Cloudflare) bzw. zusammen (FormSubmit)
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   const rates = {pdf:.6, dwg:.8, full:.6};
@@ -1196,9 +1208,10 @@ const P2P_CONFIG = {
   const addFiles = list => {
     showErr('');
     for (const f of list) {
-      if (!/\.(ply|obj)$/i.test(f.name)) { showErr(D.errFormat(f.name)); continue; }
+      if (!/\.(ply|obj|mtl|jpe?g|png|zip)$/i.test(f.name)) { showErr(D.errFormat(f.name)); continue; }
+      if (BIG && f.size > MAX) { showErr(D.errSize); continue; }
       const total = files.reduce((a,b)=>a+b.size,0) + f.size;
-      if (total > MAX) { showErr(D.errBig(f.name, fmtSize(f.size))); $('m-link').focus(); continue; }
+      if (!BIG && total > MAX) { showErr(D.errBig(f.name, fmtSize(f.size))); $('m-link').focus(); continue; }
       if (!files.some(x => x.name === f.name && x.size === f.size)) files.push(f);
     }
     renderFiles();
@@ -1244,31 +1257,109 @@ const P2P_CONFIG = {
   addEventListener('scroll', fabState, {passive:true}); addEventListener('resize', fabState); fabState();
   dlg.addEventListener('close', fabState);
 
-  form.addEventListener('submit', e => {
+  /* Große Dateien: in Teilen an den Cloudflare-Worker, der sie in R2 (EU) ablegt */
+  const uploaded = new Map(); // Datei -> {link, size}; bei erneutem Senden nicht noch einmal hochladen
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const api = (path, body) => fetch(P2P_CONFIG.uploadEndpoint.replace(/\/$/, '') + path, {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+  }).then(r => r.ok ? r.json() : Promise.reject(new Error('upload ' + r.status)));
+  const uploadFile = async (f, onBytes) => {
+    if (uploaded.has(f)) { onBytes(f.size); return uploaded.get(f); }
+    const s = await api('/upload/start', {name: f.name, size: f.size});
+    const n = Math.max(1, Math.ceil(f.size / s.partSize)), parts = new Array(n), loaded = new Array(n).fill(0);
+    const report = () => onBytes(loaded.reduce((a, b) => a + b, 0));
+    const putPart = i => new Promise((res, rej) => {
+      const x = new XMLHttpRequest();
+      const q = new URLSearchParams({key: s.key, uploadId: s.uploadId, part: i + 1});
+      x.open('PUT', P2P_CONFIG.uploadEndpoint.replace(/\/$/, '') + '/upload/part?' + q);
+      x.upload.onprogress = e => { loaded[i] = e.loaded; report(); };
+      x.onload = () => { if (x.status === 200) { try { res(JSON.parse(x.responseText)); } catch (e) { rej(e); } } else rej(new Error('part ' + x.status)); };
+      x.onerror = x.ontimeout = () => rej(new Error('network'));
+      x.send(f.slice(i * s.partSize, Math.min(f.size, (i + 1) * s.partSize)));
+    });
+    let next = 0;
+    const lane = async () => {
+      while (next < n) {
+        const i = next++;
+        for (let t = 0; ; t++) {
+          try { parts[i] = await putPart(i); break; }
+          catch (e) { loaded[i] = 0; report(); if (t >= 4) throw e; await sleep(1500 * 2 ** t); }
+        }
+      }
+    };
+    try { await Promise.all(Array.from({length: Math.min(3, n)}, lane)); }
+    catch (e) { api('/upload/abort', {key: s.key, uploadId: s.uploadId}).catch(() => {}); throw e; }
+    const r = await api('/upload/finish', {key: s.key, uploadId: s.uploadId, parts});
+    uploaded.set(f, r);
+    return r;
+  };
+  const progress = (doneBytes, total) => {
+    const pct = total ? Math.min(100, Math.floor(doneBytes / total * 100)) : 100;
+    $('mail-prog').hidden = false; $('mail-bar').style.width = pct + '%';
+    $('mail-prog-t').textContent = D.uploading(pct, doneBytes ? fmtSize(doneBytes) : '0 MB', fmtSize(total));
+  };
+  const warnLeave = e => { e.preventDefault(); e.returnValue = ''; };
+
+  const resetSend = () => {
+    sending = false; removeEventListener('beforeunload', warnLeave);
+    $('mail-send').classList.remove('sending'); $('mail-send-t').textContent = tr('Anfrage senden');
+  };
+  const finish = () => {
+    resetSend(); $('mail-prog').hidden = true;
+    $('mail-compose').hidden = true; $('mail-done').hidden = false;
+    form.reset(); files = []; uploaded.clear(); renderFiles(); $('mail-ok').focus();
+  };
+
+  form.addEventListener('submit', async e => {
     e.preventDefault(); if (sending) return;
     const name = $('m-name'), email = $('m-email'), link = $('m-link');
     if (!name.value.trim()) { showErr(D.errName); name.focus(); return; }
     if (!email.value.trim() || !email.checkValidity()) { showErr(D.errEmail); email.focus(); return; }
     if (link.value.trim() && !/^https?:\/\//i.test(link.value.trim())) link.value = 'https://' + link.value.trim();
     if (!files.length && !link.value.trim()) { showErr(D.errNoData); link.focus(); return; }
+    if (!$('m-consent').checked) { showErr(D.errConsent); $('m-consent').focus(); return; }
     if (!P2P_CONFIG.formEndpoint) { showErr(D.errNotActive); return; }
     showErr(''); calc(); specChips();
     $('h-subject').value = $('m-subject').value;
     $('h-spec').value = [quote.formats.join(' + '), quote.full ? 'Grundrisse + Schnitte & Ansichten' : 'Grundrisse', '1:' + quote.scale,
       quote.area + ' m²', '≈ ' + Math.round(quote.price) + ' € netto'].join(' · ');
     $('h-lang').value = lang;
-    form.action = P2P_CONFIG.formEndpoint;
     sending = true; $('mail-send').classList.add('sending'); $('mail-send-t').textContent = D.sending;
-    const sink = $('mail-sink');
-    let finished = false;
-    const done = () => {
-      if (finished) return; finished = true; sending = false;
-      $('mail-send').classList.remove('sending'); $('mail-send-t').textContent = tr('Anfrage senden');
-      $('mail-compose').hidden = true; $('mail-done').hidden = false;
-      form.reset(); files = []; renderFiles(); $('mail-ok').focus();
-    };
-    sink.addEventListener('load', done, {once:true});
-    form.submit();
+
+    if (!BIG) {
+      // Alter Weg: Formular samt Anhang (bis 10 MB) direkt an FormSubmit
+      form.action = P2P_CONFIG.formEndpoint;
+      $('mail-sink').addEventListener('load', finish, {once:true});
+      form.submit();
+      return;
+    }
+
+    addEventListener('beforeunload', warnLeave);
+    const data = {};
+    new FormData(form).forEach((v, k) => { if (k !== 'attachment') data[k] = v; });
+    try {
+      const total = files.reduce((a, f) => a + f.size, 0);
+      let before = 0;
+      for (const [i, f] of files.entries()) {
+        progress(before, total);
+        const r = await uploadFile(f, b => progress(before + b, total));
+        before += f.size;
+        data[`Datei ${i + 1}`] = `${f.name} (${fmtSize(f.size)}) · ${r.link}`;
+      }
+      if (files.length) progress(total, total);
+    } catch (err) {
+      resetSend(); showErr(D.errUpload); return;
+    }
+    try {
+      const res = await fetch(P2P_CONFIG.formEndpoint.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'formsubmit ' + res.status);
+      finish();
+    } catch (err) {
+      resetSend(); showErr(D.errSend);
+    }
   });
 
   /* ================= Sprachen ================= */

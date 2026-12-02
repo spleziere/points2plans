@@ -1,0 +1,15 @@
+# Nur nötig, wenn du den Worker per Terminal (npx wrangler deploy) statt im Dashboard einrichtest.
+name = "points2plans-upload"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://points2plans.com,https://www.points2plans.com"
+KEEP_DAYS = "180"
+
+[[r2_buckets]]
+binding = "SCANS"
+bucket_name = "points2plans-scans"
+jurisdiction = "eu"
+
+# Secret einmalig setzen:  npx wrangler secret put LINK_SECRET
