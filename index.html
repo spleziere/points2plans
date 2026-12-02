@@ -586,7 +586,7 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
             <span class="label" id="due">Lieferung bis Mo, 30.11.</span>
           </div>
           <div class="sum-row">
-            <span class="price" id="price">290 €</span>
+            <span class="price" id="price">280 €</span>
             <span class="mono" id="rate" style="color:var(--mute)">2,00 €/m²</span>
           </div>
           <button class="btn" type="submit" id="go">Anfrage schreiben
@@ -745,11 +745,11 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
           <tbody>
             <tr><td><strong>PDF-Plansatz</strong><span class="sub">Grundrisse, 1:50 oder 1:100</span></td><td class="mono">3 Werktage</td><td class="p">1,50 €</td></tr>
             <tr><td><strong>DWG + PDF</strong><span class="sub">Grundrisse auf sauberen Layern, PDF inklusive</span></td><td class="mono">3 Werktage</td><td class="p">2,00 €</td></tr>
-            <tr><td><strong>Schnitte &amp; Ansichten</strong><span class="sub">Aufpreis, 2 Schnitte und 4 Ansichten</span></td><td class="mono">+2 Werktage</td><td class="p">+1,50 €</td></tr>
+            <tr><td><strong>Schnitte &amp; Ansichten</strong><span class="sub">Aufpreis, 2 Schnitte und 4 Ansichten, mindestens 120 €</span></td><td class="mono">+2 Werktage</td><td class="p">+1,50 €</td></tr>
             <tr><td><strong>Scan vor Ort</strong><span class="sub">Pauschal · Madrid, bis 150 m², Anfahrt inklusive</span></td><td class="mono">nach Termin</td><td class="p">160 €</td></tr>
           </tbody>
         </table>
-        <p class="note" style="margin-top:var(--s0)">Mindestauftrag 290 € netto. Ab 500 m² 15 % Rabatt. Express in 2 Werktagen: +50 %. Alle Preise zzgl. MwSt.</p>
+        <p class="note" style="margin-top:var(--s0)">Mindestauftrag 190 € netto. Ab 500 m² 15 % Rabatt. Express in 2 Werktagen: +50 %. Alle Preise zzgl. MwSt.</p>
       </div>
       <div>
         <dl class="spec">
@@ -1178,18 +1178,20 @@ const P2P_CONFIG = {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   // Preise netto: DWG enthält das PDF. Siehe Preistabelle im Abschnitt #preise.
-  const rates = {pdf:1.5, dwg:2, full:1.5}, MIN = 290, SITE = 160, BULK_AREA = 500, BULK = .15;
+  const rates = {pdf:1.5, dwg:2, full:1.5}, MIN = 190, FULL_MIN = 120, SITE = 160, BULK_AREA = 500, BULK = .15;
   const eur = (n, d=0) => n.toLocaleString(D.locale,{style:'currency', currency:'EUR', minimumFractionDigits:d, maximumFractionDigits:d});
   let quote = {};
   const calc = () => {
     const area = Math.max(0, +$('area-in').value || 0);
     const full = $('scope-full').checked;
-    let r = 0, days = 3;
+    let r = 0, rf = 0, days = 3;
     if ($('o-dwg').checked) r = rates.dwg; else if ($('o-pdf').checked) r = rates.pdf;
-    if (r && full) { r += rates.full; days += 2; }
-    if (r && area >= BULK_AREA) r = Math.round(r * (1 - BULK) * 100) / 100;
+    if (r && full) { rf = rates.full; days += 2; }
+    const k = area >= BULK_AREA ? 1 - BULK : 1;
+    r = Math.round(r * k * 100) / 100; rf = Math.round(rf * k * 100) / 100;
     const site = $('scan-site').checked;
-    const price = r ? Math.max(MIN, area*r) + (site ? SITE : 0) : 0;
+    const price = r ? Math.max(MIN, area*r) + (rf ? Math.max(FULL_MIN, area*rf) : 0) + (site ? SITE : 0) : 0;
+    r += rf;
     $('price').textContent = eur(price);
     $('rate').textContent = r ? eur(r,2) + '/m²' : D.chooseFormat;
     const d = new Date(); let n = days; while (n) { d.setDate(d.getDate()+1); if (d.getDay()%6) n--; }
