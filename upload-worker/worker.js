@@ -18,7 +18,7 @@
 
 const MAX_FILE = 20 * 1024 ** 3;      // 20 GB pro Datei
 const PART_SIZE = 50 * 1024 ** 2;     // 50 MB pro Teil (Workers-Grenze: 100 MB je Anfrage)
-const EXT = /\.(ply|obj)$/i;
+const EXT = /\.(ply|obj|mtl|jpe?g|png|zip)$/i; // Punktwolke, Mesh mit Textur, oder alles als ZIP
 
 export default {
   async fetch(req, env) {
