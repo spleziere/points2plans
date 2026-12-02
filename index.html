@@ -21,9 +21,7 @@
 <link rel="alternate" hreflang="es" href="https://points2plans.com/?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://points2plans.com/">
 <meta property="og:url" content="https://points2plans.com/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: one calm column on a 12-track grid; the point cloud is the only loud object, everything else is set like a plan sheet (Schriftfeld, Maßstab, Koordinaten). */
 :root{
@@ -507,7 +505,7 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
     <span class="eyebrow label">Scan-to-Plan &nbsp;/&nbsp; 2D-Bestandspläne</span>
     <h1>Aus <em>Punkten</em> werden Pläne<span class="dot">.</span></h1>
     <div class="lede">
-      <p>Laden Sie Ihre Punktwolke als .ply oder .obj hoch. Zwei Werktage später liegen Ihre Grundrisse als DWG und PDF zum Download bereit.</p>
+      <p>Laden Sie Ihre Punktwolke als .ply oder .obj hoch. Drei Werktage später liegen Ihre Grundrisse als DWG und PDF zum Download bereit.</p>
       <div class="ctas">
         <a class="btn accent" href="#upload" data-mail>Punktwolke senden</a>
         <a class="btn ghost" href="#formate">Beispiele ansehen</a>
@@ -516,9 +514,9 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
   </header>
 
   <div class="facts">
-    <div><span class="label">Lieferzeit</span><strong>48 h</strong></div>
-    <div><span class="label">Genauigkeit</span><strong>±30 mm</strong></div>
-    <div><span class="label">Ab</span><strong>0,60 €/m²</strong></div>
+    <div><span class="label">Lieferzeit</span><strong>3 Werktage</strong></div>
+    <div><span class="label">Genauigkeit</span><strong>±2–5 cm</strong></div>
+    <div><span class="label">Ab</span><strong>1,50 €/m²</strong></div>
     <div><span class="label">Speicherort</span><strong>EU</strong></div>
   </div>
 
@@ -571,6 +569,13 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
           </div>
         </fieldset>
         <fieldset>
+          <legend class="label">Scan</legend>
+          <div class="opts two">
+            <label class="opt"><input type="radio" id="scan-self" name="scan" value="self" checked><span>Ich scanne selbst<small>z. B. Scaniverse, iPhone Pro</small></span></label>
+            <label class="opt"><input type="radio" id="scan-site" name="scan" value="site"><span>Scan vor Ort<small>Madrid · +160 €</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
           <legend class="label"><label for="area-in">Fläche (BGF, geschätzt)</label></legend>
           <div class="area"><input type="number" id="area-in" min="10" max="50000" step="10" value="140" inputmode="numeric"><span>m²</span></div>
         </fieldset>
@@ -581,8 +586,8 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
             <span class="label" id="due">Lieferung bis Mo, 30.11.</span>
           </div>
           <div class="sum-row">
-            <span class="price" id="price">532 €</span>
-            <span class="mono" id="rate" style="color:var(--mute)">3,80 €/m²</span>
+            <span class="price" id="price">280 €</span>
+            <span class="mono" id="rate" style="color:var(--mute)">2,00 €/m²</span>
           </div>
           <button class="btn" type="submit" id="go">Anfrage schreiben
             <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 3.5h11v7h-11zM1.5 3.5 7 8l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
@@ -738,19 +743,20 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
         <table>
           <thead><tr><th class="label">Leistung</th><th class="label">Lieferung</th><th class="label">pro m² BGF</th></tr></thead>
           <tbody>
-            <tr><td><strong>PDF-Plansatz</strong><span class="sub">Grundrisse, 1:50 oder 1:100</span></td><td class="mono">24 h</td><td class="p">0,60 €</td></tr>
-            <tr><td><strong>DWG</strong><span class="sub">Grundrisse auf sauberen Layern</span></td><td class="mono">48 h</td><td class="p">0,80 €</td></tr>
-            <tr><td><strong>Schnitte &amp; Ansichten</strong><span class="sub">Aufpreis, 2 Schnitte und 4 Ansichten</span></td><td class="mono">+24 h</td><td class="p">+0,60 €</td></tr>
+            <tr><td><strong>PDF-Plansatz</strong><span class="sub">Grundrisse, 1:50 oder 1:100</span></td><td class="mono">3 Werktage</td><td class="p">1,50 €</td></tr>
+            <tr><td><strong>DWG + PDF</strong><span class="sub">Grundrisse auf sauberen Layern, PDF inklusive</span></td><td class="mono">3 Werktage</td><td class="p">2,00 €</td></tr>
+            <tr><td><strong>Schnitte &amp; Ansichten</strong><span class="sub">Aufpreis, 2 Schnitte und 4 Ansichten, mindestens 120 €</span></td><td class="mono">+2 Werktage</td><td class="p">+1,50 €</td></tr>
+            <tr><td><strong>Scan vor Ort</strong><span class="sub">Pauschal · Madrid, bis 150 m², Anfahrt inklusive</span></td><td class="mono">nach Termin</td><td class="p">160 €</td></tr>
           </tbody>
         </table>
-        <p class="note" style="margin-top:var(--s0)">Mindestauftrag 190 € netto. Alle Preise zzgl. MwSt.</p>
+        <p class="note" style="margin-top:var(--s0)">Mindestauftrag 190 € netto. Ab 500 m² 15 % Rabatt. Express in 2 Werktagen: +50 %. Alle Preise zzgl. MwSt.</p>
       </div>
       <div>
         <dl class="spec">
-          <dt>Eingangsformate</dt><dd>.ply · .obj</dd>
+          <dt>Eingangsformate</dt><dd>.ply · .obj · .zip</dd>
           <dt>Max. Dateigröße</dt><dd>20 GB</dd>
           <dt>Min. Punktdichte</dt><dd>1 Pkt / 5 mm</dd>
-          <dt>Zeichengenauigkeit</dt><dd>±30 mm</dd>
+          <dt>Zeichengenauigkeit</dt><dd>±2–5 cm, je nach Scan</dd>
           <dt>Koordinatensystem</dt><dd>lokal · ETRS89 / UTM</dd>
           <dt>Raumbuch</dt><dd>CSV · DIN 277</dd>
           <dt>Datenhaltung</dt><dd>EU · DSGVO</dd>
@@ -760,7 +766,7 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
   </section>
 
   <div class="closing">
-    <h2>Ihr Scan ist fertig. Der Plan in zwei Tagen.</h2>
+    <h2>Ihr Scan ist fertig. Der Plan in drei Werktagen.</h2>
     <a class="btn accent" href="#upload" data-mail>Punktwolke senden</a>
   </div>
 
@@ -1171,23 +1177,27 @@ const P2P_CONFIG = {
   const MAX = BIG ? 20 * 1024 ** 3 : 10 * 1024 * 1024; // je Datei (Cloudflare) bzw. zusammen (FormSubmit)
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  const rates = {pdf:.6, dwg:.8, full:.6};
+  // Preise netto: DWG enthält das PDF. Siehe Preistabelle im Abschnitt #preise.
+  const rates = {pdf:1.5, dwg:2, full:1.5}, MIN = 190, FULL_MIN = 120, SITE = 160, BULK_AREA = 500, BULK = .15;
   const eur = (n, d=0) => n.toLocaleString(D.locale,{style:'currency', currency:'EUR', minimumFractionDigits:d, maximumFractionDigits:d});
   let quote = {};
   const calc = () => {
     const area = Math.max(0, +$('area-in').value || 0);
     const full = $('scope-full').checked;
-    let r = 0, days = 1;
-    if ($('o-pdf').checked) r += rates.pdf;
-    if ($('o-dwg').checked) { r += rates.dwg; days = 2; }
-    if (r && full) { r += rates.full; days += 1; }
-    const price = r ? Math.max(190, area*r) : 0;
+    let r = 0, rf = 0, days = 3;
+    if ($('o-dwg').checked) r = rates.dwg; else if ($('o-pdf').checked) r = rates.pdf;
+    if (r && full) { rf = rates.full; days += 2; }
+    const k = area >= BULK_AREA ? 1 - BULK : 1;
+    r = Math.round(r * k * 100) / 100; rf = Math.round(rf * k * 100) / 100;
+    const site = $('scan-site').checked;
+    const price = r ? Math.max(MIN, area*r) + (rf ? Math.max(FULL_MIN, area*rf) : 0) + (site ? SITE : 0) : 0;
+    r += rf;
     $('price').textContent = eur(price);
     $('rate').textContent = r ? eur(r,2) + '/m²' : D.chooseFormat;
     const d = new Date(); let n = days; while (n) { d.setDate(d.getDate()+1); if (d.getDay()%6) n--; }
-    $('due').textContent = D.dueBy + d.toLocaleDateString(D.locale,{weekday:'short', day:'2-digit', month:'2-digit'});
+    $('due').textContent = $('scan-site').checked ? D.dueAfterScan(days) : D.dueBy + d.toLocaleDateString(D.locale,{weekday:'short', day:'2-digit', month:'2-digit'});
     $('go').disabled = !r;
-    quote = { area, full, price, formats: [$('o-dwg').checked && 'DWG', $('o-pdf').checked && 'PDF'].filter(Boolean),
+    quote = { area, full, price, site, formats: [$('o-dwg').checked && 'DWG', $('o-pdf').checked && 'PDF'].filter(Boolean),
               scale: document.querySelector('[name=scale]:checked').value };
   };
   $('cfg').addEventListener('input', calc); calc();
@@ -1196,7 +1206,7 @@ const P2P_CONFIG = {
   const dlg = $('mail'), form = $('mail-form'), attIn = $('att-in');
   let files = [], sending = false;
   const specChips = () => {
-    const q = quote, parts = [q.formats.join(' + ') || '–', q.full ? D.scopeFull : D.scopePlan, '1:' + q.scale, num(q.area, 0) + ' m²'];
+    const q = quote, parts = [q.formats.join(' + ') || '–', q.full ? D.scopeFull : D.scopePlan, '1:' + q.scale, num(q.area, 0) + ' m²'].concat(q.site ? [D.scanSite] : []);
     $('m-spec').innerHTML = parts.map(p => `<span class="chip">${esc(p)}</span>`).join('') + `<span class="chip total">≈ ${esc(eur(q.price))} ${esc(D.net)}</span>`;
     $('m-subject').value = `${D.subject} · ${num(q.area,0)} m² · ${q.formats.join('+')}`;
   };
@@ -1322,7 +1332,7 @@ const P2P_CONFIG = {
     showErr(''); calc(); specChips();
     $('h-subject').value = $('m-subject').value;
     $('h-spec').value = [quote.formats.join(' + '), quote.full ? 'Grundrisse + Schnitte & Ansichten' : 'Grundrisse', '1:' + quote.scale,
-      quote.area + ' m²', '≈ ' + Math.round(quote.price) + ' € netto'].join(' · ');
+      quote.area + ' m²', quote.site ? 'Scan vor Ort (Madrid)' : 'Selbstscan', '≈ ' + Math.round(quote.price) + ' € netto'].join(' · ');
     $('h-lang').value = lang;
     sending = true; $('mail-send').classList.add('sending'); $('mail-send-t').textContent = D.sending;
 

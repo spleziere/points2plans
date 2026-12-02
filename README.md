@@ -100,7 +100,7 @@ Wer lieber das Terminal nutzt: im Ordner `upload-worker/` `npx wrangler deploy` 
 
 ### Muss vor dem Livegang erledigt sein
 - **Impressum (Aviso legal) und Datenschutz ausfüllen.** Pflicht nach spanischem LSSI und DSGVO: Name, Anschrift, NIF, E-Mail. Alle blau markierten `[…]`-Stellen ersetzen.
-- **Schriften selbst hosten.** Google Fonts direkt einzubinden wurde in Deutschland bereits abgemahnt (LG München, 2022). Die drei Schriften (Archivo, Inter Tight, JetBrains Mono) über https://gwfh.mranftl.com herunterladen, in einen Ordner `fonts/` legen und die `<link … fonts.googleapis.com>`-Zeilen durch `@font-face`-Regeln ersetzen.
+- ~~Schriften selbst hosten~~ erledigt: liegen in `fonts/` (SIL Open Font License).
 - **Inhalte prüfen.** Preise, Lieferzeiten, „±30 mm“, und „Ende-zu-Ende verschlüsselt“ (nur noch in i18n.js) sind Platzhalter aus dem Mockup. Nur stehen lassen, was wirklich stimmt.
 
 ### Für echte Aufträge (Backend)
