@@ -426,6 +426,10 @@ td.p{font-family:var(--f-display); font-variation-settings:"wdth" 115; font-size
 th:last-child{text-align:right; padding-right:0}
 td .sub{display:block; color:var(--mute); font-size:.85rem}
 td strong{font-weight:500}
+.scope{margin-top:var(--s3)}
+.scope th:nth-child(n+2),.scope td:nth-child(n+2){text-align:center; width:4.5rem; padding-right:0}
+.scope td{padding-block:.7rem; font-size:.9375rem}
+.scope td.no{color:var(--mute)}
 dl.spec{margin:0; display:grid; grid-template-columns:auto 1fr; gap:0}
 dl.spec dt,dl.spec dd{padding-block:.8rem; border-bottom:1px solid var(--rule); margin:0}
 dl.spec dt{padding-right:var(--s1)}
@@ -564,8 +568,8 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
         <fieldset>
           <legend class="label">Planmaßstab</legend>
           <div class="opts two">
-            <label class="opt"><input type="radio" id="sc-50" name="scale" value="50" checked><span>1:50<small>Werkplanung</small></span></label>
-            <label class="opt"><input type="radio" id="sc-100" name="scale" value="100"><span>1:100<small>Entwurf, Bestand</small></span></label>
+            <label class="opt"><input type="radio" id="sc-100" name="scale" value="100" checked><span>1:100<small>Bestand, Entwurf</small></span></label>
+            <label class="opt"><input type="radio" id="sc-50" name="scale" value="50"><span>1:50<small>detailliert · +0,50 €/m²</small></span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -745,11 +749,26 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
           <tbody>
             <tr><td><strong>PDF-Plansatz</strong><span class="sub">Grundrisse, 1:50 oder 1:100</span></td><td class="mono">3 Werktage</td><td class="p">1,50 €</td></tr>
             <tr><td><strong>DWG + PDF</strong><span class="sub">Grundrisse auf sauberen Layern, PDF inklusive</span></td><td class="mono">3 Werktage</td><td class="p">2,00 €</td></tr>
+            <tr><td><strong>Maßstab 1:50, detailliert</strong><span class="sub">Aufpreis, mit Maßketten und Öffnungshöhen</span></td><td class="mono">+1 Werktag</td><td class="p">+0,50 €</td></tr>
             <tr><td><strong>Schnitte &amp; Ansichten</strong><span class="sub">Aufpreis, 2 Schnitte und 4 Ansichten, mindestens 120 €</span></td><td class="mono">+2 Werktage</td><td class="p">+1,50 €</td></tr>
             <tr><td><strong>Scan vor Ort</strong><span class="sub">Pauschal · Madrid, bis 150 m², Anfahrt inklusive</span></td><td class="mono">nach Termin</td><td class="p">160 €</td></tr>
           </tbody>
         </table>
         <p class="note" style="margin-top:var(--s0)">Mindestauftrag 190 € netto. Ab 500 m² 15 % Rabatt. Express in 2 Werktagen: +50 %. Alle Preise zzgl. MwSt.</p>
+        <table class="scope">
+          <thead><tr><th class="label">Inhalt der Grundrisse</th><th class="label">1:100</th><th class="label">1:50</th></tr></thead>
+          <tbody>
+            <tr><td>Wände mit Wandstärken, Treppen, Schächte</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Türen mit Aufschlag, Fenster</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Raumnamen und Raumbuch mit Flächen (CSV)</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Lichte Raumhöhe je Raum</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Maßketten innen und außen</td><td class="no">–</td><td>✓</td></tr>
+            <tr><td>Öffnungsbreiten, Brüstungs- und Sturzhöhen</td><td class="no">–</td><td>✓</td></tr>
+            <tr><td>Sichtbare Einbauten: Sanitär, Küche, Heizkörper</td><td class="no">–</td><td>✓</td></tr>
+            <tr><td>Höhenkoten Fußboden und Decke</td><td class="no">–</td><td>✓</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:var(--s0)">Alle Maße stammen aus Ihrem Scan und sind so genau wie dieser (bei iPhone-Scans etwa ±2–5 cm). Nicht enthalten sind Wandaufbauten, Leitungen, verdeckte Bauteile und Statik. Vor einer Ausführung bitte vor Ort prüfen.</p>
       </div>
       <div>
         <dl class="spec">
@@ -1178,7 +1197,7 @@ const P2P_CONFIG = {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   // Preise netto: DWG enthält das PDF. Siehe Preistabelle im Abschnitt #preise.
-  const rates = {pdf:1.5, dwg:2, full:1.5}, MIN = 190, FULL_MIN = 120, SITE = 160, BULK_AREA = 500, BULK = .15;
+  const rates = {pdf:1.5, dwg:2, full:1.5, detail:.5}, MIN = 190, FULL_MIN = 120, SITE = 160, BULK_AREA = 500, BULK = .15;
   const eur = (n, d=0) => n.toLocaleString(D.locale,{style:'currency', currency:'EUR', minimumFractionDigits:d, maximumFractionDigits:d});
   let quote = {};
   const calc = () => {
@@ -1186,6 +1205,7 @@ const P2P_CONFIG = {
     const full = $('scope-full').checked;
     let r = 0, rf = 0, days = 3;
     if ($('o-dwg').checked) r = rates.dwg; else if ($('o-pdf').checked) r = rates.pdf;
+    if (r && $('sc-50').checked) { r += rates.detail; days += 1; }
     if (r && full) { rf = rates.full; days += 2; }
     const k = area >= BULK_AREA ? 1 - BULK : 1;
     r = Math.round(r * k * 100) / 100; rf = Math.round(rf * k * 100) / 100;
