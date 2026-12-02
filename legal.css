@@ -12,3 +12,11 @@ h1{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-variation-settin
 h2{font-size:1.05rem;font-weight:600;margin:2.2rem 0 .5rem}
 p,li{color:var(--ink)}
 .todo{background:rgba(46,58,230,.1);border-left:2px solid var(--accent);padding:.15rem .4rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.langs{display:flex;gap:.25rem}
+.langs button{font:.75rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:none;border:0;border-bottom:1.5px solid transparent;color:var(--mute);padding:.3rem .35rem;cursor:pointer}
+.langs button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
+[data-l]{display:none}
+html[lang="de"] [data-l="de"],html[lang="en"] [data-l="en"],html[lang="es"] [data-l="es"]{display:block}
+ul{padding-left:1.2rem}
+.stand{color:var(--mute);font-size:.875rem;margin-top:3rem}
