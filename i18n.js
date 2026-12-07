@@ -154,9 +154,9 @@ window.P2P_I18N = {
     "nach Absprache": { en: "as agreed", es: "según acuerdo" },
     "Mindestauftrag 150 € netto. Ab 1.000 m² 10 %, ab 3.000 m² 20 % Rabatt. Express in 2 Werktagen: +30 %. Alle Preise zzgl. MwSt.": { en: "Minimum order €150 net. 10 % off from 1,000 m², 20 % from 3,000 m². Express in 2 working days: +30 %. All prices excl. VAT.", es: "Pedido mínimo 150 € netos. 10 % de descuento a partir de 1.000 m², 20 % a partir de 3.000 m². Exprés en 2 días laborables: +30 %. Todos los precios sin IVA." },
     "auf Anfrage": { en: "on request", es: "bajo pedido" },
-    "3D-Modelle als IFC für Revit, Archicad und Vectorworks, in LOD 200 oder 300. Preis projektabhängig, Liefertermin nach Absprache.":
-      { en: "3D models as IFC for Revit, Archicad and Vectorworks, at LOD 200 or 300. Price depends on the project, delivery date as agreed.",
-        es: "Modelos 3D en IFC para Revit, Archicad y Vectorworks, en LOD 200 o 300. Precio según proyecto, plazo según acuerdo." },
+    "3D-Modelle als IFC für Revit, Archicad und Vectorworks, LOD 200 ab 2,00 €/m², LOD 300 auf Anfrage. Liefertermin nach Absprache.":
+      { en: "3D models as IFC for Revit, Archicad and Vectorworks, LOD 200 from €2.00/m², LOD 300 on request. Delivery date as agreed.",
+        es: "Modelos 3D en IFC para Revit, Archicad y Vectorworks, LOD 200 desde 2,00 €/m², LOD 300 bajo pedido. Plazo según acuerdo." },
     "Pauschal · Madrid, bis 150 m², Anfahrt inklusive": { en: "Flat fee · Madrid, up to 150 m², travel included", es: "Tarifa plana · Madrid, hasta 150 m², desplazamiento incluido" },
     "Scan": { en: "Scan", es: "Escaneo" },
     "Ich scanne selbst": { en: "I scan myself", es: "Escaneo yo mismo" },
