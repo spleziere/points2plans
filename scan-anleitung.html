@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de" data-titles='{"de":"Selbst scannen mit dem iPhone","en":"Scan it yourself with an iPhone","es":"Escanee usted mismo con el iPhone"}'>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selbst scannen mit dem iPhone · points2plans</title>
+<meta name="description" content="Kurze Anleitung: Wohnung mit iPhone Pro (LiDAR) und der kostenlosen App Scaniverse scannen, als PLY oder OBJ exportieren und an points2plans schicken.">
+<script>try{var t=localStorage.getItem('p2p-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="legal.css">
+<style>
+/* Anleitung: gleiche Farben und Schriften wie die Startseite, fünf Schritte als Karten. */
+:root{--surface:#F6F6F4;--on-accent:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--surface:#181B1F;--on-accent:#111316}}
+:root[data-theme="dark"]{--surface:#181B1F;--on-accent:#111316}
+main{max-width:1100px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.label{font:.6875rem "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.lede{font-size:1.15rem;max-width:46ch;color:var(--ink);margin:0 0 .6rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 3rem}
+.chip{font:.75rem "JetBrains Mono",ui-monospace,monospace;border:1px solid var(--rule);border-radius:99px;padding:.3rem .7rem;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+.step{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1.1rem 1rem 1.2rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.step .n{font:.75rem "JetBrains Mono",ui-monospace,monospace;color:var(--accent)}
+.step svg{width:100%;height:88px}
+.step h2{margin:0;font-size:1.05rem;font-weight:600}
+.step p{margin:0;font-size:.9rem;color:var(--mute);line-height:1.5}
+.step p b{color:var(--ink);font-weight:500}
+.step .t{margin-top:auto;padding-top:.4rem}
+.ink{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.mute{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:2 3}
+.acc{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dots{fill:var(--accent)}
+.fillink{fill:var(--ink)}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem;margin-top:3.5rem;border-top:1px solid var(--ink);padding-top:1rem}
+.tips h2{grid-column:1/-1;font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 120;font-weight:300;font-size:clamp(1.6rem,3.5vw,2.4rem);letter-spacing:-.03em;margin:.6rem 0 1.2rem}
+.tips ul{list-style:none;padding:0;margin:0}
+.tips li{padding:.7rem 0;border-top:1px solid var(--rule);font-size:.95rem}
+.tips li b{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:3.5rem;padding:1.6rem;border-radius:6px;background:var(--surface);border:1px solid var(--rule)}
+.cta p{margin:0;font-size:1.05rem;max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:.85rem 1.3rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}.steps .step:last-child{grid-column:1/-1}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.tips{grid-template-columns:1fr}.step svg{height:72px}}
+span[data-l]{display:none}
+html[lang="de"] span[data-l="de"],html[lang="en"] span[data-l="en"],html[lang="es"] span[data-l="es"]{display:inline}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="back" href="index.html">← points<b>2</b>plans</a>
+    <div class="langs" role="group" aria-label="Sprache · Language · Idioma">
+      <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button>
+    </div>
+  </div>
+
+  <h1>
+    <span data-l="de">Selbst scannen mit dem iPhone.</span>
+    <span data-l="en">Scan it yourself with an iPhone.</span>
+    <span data-l="es">Escanee usted mismo con el iPhone.</span>
+  </h1>
+  <p class="lede">
+    <span data-l="de">Fünf Schritte vom Handy zum fertigen Plan. Sie scannen, wir zeichnen.</span>
+    <span data-l="en">Five steps from your phone to a finished plan. You scan, we draw.</span>
+    <span data-l="es">Cinco pasos del móvil al plano terminado. Usted escanea, nosotros dibujamos.</span>
+  </p>
+  <div class="meta">
+    <span class="chip"><span data-l="de">ca. 15 min pro Wohnung</span><span data-l="en">approx. 15 min per flat</span><span data-l="es">aprox. 15 min por vivienda</span></span>
+    <span class="chip"><span data-l="de">App kostenlos</span><span data-l="en">free app</span><span data-l="es">app gratuita</span></span>
+    <span class="chip">±2–5 cm</span>
+  </div>
+
+  <ol class="steps">
+    <li class="step">
+      <span class="n">01</span>
+      <svg viewBox="0 0 160 88" aria-hidden="true">
+        <rect class="ink" x="58" y="6" width="44" height="76" rx="8"/>
+        <rect class="ink" x="64" y="12" width="20" height="20" rx="4"/>
+        <circle class="ink" cx="70" cy="18" r="3"/><circle class="ink" cx="78" cy="26" r="3"/>
+        <circle class="dots" cx="78" cy="18" r="2.2"/>
+        <path class="acc" d="M108 18c6 4 6 12 0 16M114 13c10 7 10 19 0 26"/>
+      </svg>
+      <h2><span data-l="de">iPhone Pro mit LiDAR</span><span data-l="en">iPhone Pro with LiDAR</span><span data-l="es">iPhone Pro con LiDAR</span></h2>
+      <p>
+        <span data-l="de">Ab <b>iPhone 12 Pro</b>, nur Pro und Pro Max. Auch ein <b>iPad Pro</b> ab 2020 geht. Den LiDAR-Sensor erkennen Sie am kleinen schwarzen Punkt neben den Kameras.</span>
+        <span data-l="en">From <b>iPhone 12 Pro</b> onwards, Pro and Pro Max only. An <b>iPad Pro</b> from 2020 also works. The LiDAR sensor is the small black dot next to the cameras.</span>
+        <span data-l="es">Desde el <b>iPhone 12 Pro</b>, solo modelos Pro y Pro Max. También sirve un <b>iPad Pro</b> de 2020 o posterior. El sensor LiDAR es el pequeño punto negro junto a las cámaras.</span>
+      </p>
+    </li>
+    <li class="step">
+      <span class="n">02</span>
+      <svg viewBox="0 0 160 88" aria-hidden="true">
+        <rect class="ink" x="56" y="14" width="48" height="48" rx="12"/>
+        <g class="dots"><circle cx="70" cy="30" r="2"/><circle cx="78" cy="26" r="2"/><circle cx="86" cy="30" r="2"/><circle cx="70" cy="40" r="2"/><circle cx="90" cy="40" r="2"/><circle cx="74" cy="48" r="2"/><circle cx="84" cy="48" r="2"/><circle cx="80" cy="38" r="2.6"/></g>
+        <path class="acc" d="M80 68v14M74 77l6 6 6-6"/>
+      </svg>
+      <h2><span data-l="de">Scaniverse laden</span><span data-l="en">Get Scaniverse</span><span data-l="es">Descargue Scaniverse</span></h2>
+      <p>
+        <span data-l="de">Die App <b>Scaniverse</b> gibt es kostenlos im App Store. Öffnen, Kamerazugriff erlauben, fertig.</span>
+        <span data-l="en">The <b>Scaniverse</b> app is free on the App Store. Open it, allow camera access, done.</span>
+        <span data-l="es">La app <b>Scaniverse</b> es gratuita en la App Store. Ábrala, permita el acceso a la cámara y listo.</span>
+      </p>
+      <span class="t label">App Store</span>
+    </li>
+    <li class="step">
+      <span class="n">03</span>
+      <svg viewBox="0 0 160 88" aria-hidden="true">
+        <path class="ink" d="M24 10H136V78H24Z"/>
+        <path class="ink" d="M80 10V40M80 54V78M24 46H62"/>
+        <path class="mute" d="M40 64C40 30 60 24 72 28S96 44 96 30 112 18 122 24 124 56 108 64 70 70 56 60"/>
+        <g class="dots"><circle cx="40" cy="64" r="2.6"/><circle cx="122" cy="24" r="2"/><circle cx="56" cy="60" r="2"/></g>
+        <path class="acc" d="M50 26l-5 3 5 3"/>
+      </svg>
+      <h2><span data-l="de">Langsam scannen</span><span data-l="en">Scan slowly</span><span data-l="es">Escanee despacio</span></h2>
+      <p>
+        <span data-l="de"><b>Neuer Scan → Mesh</b>, die größte Scan-Größe wählen. Dann ruhig durch alle Räume gehen, Wände, Ecken, Boden und Decke erfassen. Danach den Scan in der App verarbeiten lassen.</span>
+        <span data-l="en"><b>New scan → Mesh</b>, choose the largest scan size. Walk calmly through every room and capture walls, corners, floor and ceiling. Then let the app process the scan.</span>
+        <span data-l="es"><b>Nuevo escaneo → Mesh</b>, elija el tamaño de escaneo más grande. Recorra con calma todas las estancias y capture muros, esquinas, suelo y techo. Después deje que la app procese el escaneo.</span>
+      </p>
+      <span class="t label"><span data-l="de">ca. 2–3 min pro Raum</span><span data-l="en">approx. 2–3 min per room</span><span data-l="es">aprox. 2–3 min por estancia</span></span>
+    </li>
+    <li class="step">
+      <span class="n">04</span>
+      <svg viewBox="0 0 160 88" aria-hidden="true">
+        <path class="ink" d="M62 30H54V80H106V30H98"/>
+        <path class="acc" d="M80 54V8M70 18l10-10 10 10"/>
+        <rect class="ink" x="64" y="60" width="32" height="12" rx="2"/>
+        <text x="80" y="69" text-anchor="middle" class="fillink" style="font:600 8px 'JetBrains Mono',monospace">.PLY</text>
+      </svg>
+      <h2><span data-l="de">Als PLY oder OBJ exportieren</span><span data-l="en">Export as PLY or OBJ</span><span data-l="es">Exporte en PLY u OBJ</span></h2>
+      <p>
+        <span data-l="de">Im fertigen Scan auf <b>Teilen → Modell exportieren</b> tippen und <b>PLY</b> (Punktwolke) wählen. OBJ (Mesh) geht auch.</span>
+        <span data-l="en">In the finished scan, tap <b>Share → Export model</b> and choose <b>PLY</b> (point cloud). OBJ (mesh) works too.</span>
+        <span data-l="es">En el escaneo terminado, toque <b>Compartir → Exportar modelo</b> y elija <b>PLY</b> (nube de puntos). OBJ (malla) también sirve.</span>
+      </p>
+      <span class="t label">.ply · .obj</span>
+    </li>
+    <li class="step">
+      <span class="n">05</span>
+      <svg viewBox="0 0 160 88" aria-hidden="true">
+        <rect class="ink" x="30" y="10" width="100" height="68" rx="4"/>
+        <path class="ink" d="M30 22H130"/>
+        <rect class="mute" x="44" y="30" width="72" height="30" rx="3"/>
+        <path class="acc" d="M80 54V36M73 43l7-7 7 7"/>
+        <rect class="ink" x="44" y="66" width="72" height="4" rx="2"/><rect x="44" y="66" width="46" height="4" rx="2" class="dots"/>
+      </svg>
+      <h2><span data-l="de">Auf der Website hochladen</span><span data-l="en">Upload on our website</span><span data-l="es">Súbalo en la web</span></h2>
+      <p>
+        <span data-l="de">Auf unserer Startseite auf <b>Hochladen</b> tippen, die Datei direkt vom iPhone wählen und absenden. Bis 20 GB, mit Fortschrittsanzeige. Fragen? <b>hello@points2plans.com</b></span>
+        <span data-l="en">Tap <b>Upload</b> on our home page, pick the file straight from your iPhone and send. Up to 20 GB, with a progress bar. Questions? <b>hello@points2plans.com</b></span>
+        <span data-l="es">Toque <b>Subir</b> en nuestra página de inicio, elija el archivo directamente desde el iPhone y envíelo. Hasta 20 GB, con barra de progreso. ¿Dudas? <b>hello@points2plans.com</b></span>
+      </p>
+      <span class="t label"><span data-l="de">bis 20 GB · Antwort in 1 Werktag</span><span data-l="en">up to 20 GB · reply in 1 working day</span><span data-l="es">hasta 20 GB · respuesta en 1 día laborable</span></span>
+    </li>
+  </ol>
+
+  <section class="tips">
+    <h2><span data-l="de">So wird der Scan gut.</span><span data-l="en">How to get a good scan.</span><span data-l="es">Así sale bien el escaneo.</span></h2>
+    <ul>
+      <li><span data-l="de"><b>Licht an, Türen auf.</b> Alle Lampen einschalten, Innentüren und Rollläden öffnen.</span><span data-l="en"><b>Lights on, doors open.</b> Switch on all lamps, open interior doors and shutters.</span><span data-l="es"><b>Luces encendidas, puertas abiertas.</b> Encienda todas las luces y abra puertas interiores y persianas.</span></li>
+      <li><span data-l="de"><b>Langsam gehen.</b> Das iPhone ruhig halten, etwa 1–2 m Abstand zu den Wänden.</span><span data-l="en"><b>Walk slowly.</b> Hold the iPhone steady, about 1–2 m from the walls.</span><span data-l="es"><b>Camine despacio.</b> Sujete el iPhone con firmeza, a unos 1–2 m de los muros.</span></li>
+      <li><span data-l="de"><b>Durch die Türen weiterscannen.</b> Räume über die Türöffnung verbinden, nicht einzeln neu starten.</span><span data-l="en"><b>Keep scanning through doorways.</b> Connect rooms through the door opening instead of starting a new scan per room.</span><span data-l="es"><b>Siga escaneando por las puertas.</b> Una las estancias a través del hueco de la puerta, sin empezar un escaneo nuevo por estancia.</span></li>
+    </ul>
+    <ul>
+      <li><span data-l="de"><b>Fenster und Ecken nicht vergessen.</b> Laibungen, Heizkörpernischen und Deckenkanten kurz extra ansehen.</span><span data-l="en"><b>Don't forget windows and corners.</b> Briefly look at reveals, radiator niches and ceiling edges.</span><span data-l="es"><b>No olvide ventanas y esquinas.</b> Enfoque un momento jambas, huecos de radiador y bordes del techo.</span></li>
+      <li><span data-l="de"><b>Ein Kontrollmaß mitschicken.</b> Eine Raumlänge mit dem Zollstock messen und in die Anfrage schreiben.</span><span data-l="en"><b>Send one check measurement.</b> Measure one room length with a tape and add it to your request.</span><span data-l="es"><b>Envíe una medida de control.</b> Mida un largo de estancia con un metro y añádalo a su solicitud.</span></li>
+      <li><span data-l="de"><b>Große Wohnung? Pro Geschoss ein Scan.</b> Lieber zwei Scans mit Überlappung als einen sehr langen.</span><span data-l="en"><b>Large home? One scan per floor.</b> Two overlapping scans are better than one very long one.</span><span data-l="es"><b>¿Vivienda grande? Un escaneo por planta.</b> Mejor dos escaneos que se solapen que uno muy largo.</span></li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <p>
+      <span data-l="de">Scan fertig? Laden Sie ihn hoch und sehen Sie den Preis sofort im Rechner.</span>
+      <span data-l="en">Scan done? Upload it and see the price right away in the calculator.</span>
+      <span data-l="es">¿Escaneo listo? Súbalo y vea el precio al instante en la calculadora.</span>
+    </p>
+    <a class="btn" href="index.html#upload"><span data-l="de">Scan hochladen</span><span data-l="en">Upload scan</span><span data-l="es">Subir escaneo</span> ↑</a>
+  </div>
+
+  <p class="stand">
+    <span data-l="de">Scaniverse ist eine App von Niantic Spatial, Inc. Menünamen können sich mit App-Updates ändern. Stand: Dezember 2026.</span>
+    <span data-l="en">Scaniverse is an app by Niantic Spatial, Inc. Menu names may change with app updates. As of December 2026.</span>
+    <span data-l="es">Scaniverse es una app de Niantic Spatial, Inc. Los nombres de los menús pueden cambiar con las actualizaciones. Actualizado: diciembre de 2026.</span>
+  </p>
+</main>
+<script src="legal.js"></script>
+</body>
+</html>
