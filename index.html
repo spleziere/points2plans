@@ -1028,6 +1028,86 @@ const P2P_CONFIG = {
     return [[x0+nx-sx,y0+ny-sy,z],[x1+nx+exx,y1+ny+eyy,z],[x1-nx+exx,y1-ny+eyy,z],[x0-nx-sx,y0-ny-sy,z]];
   };
 
+  /* BIM-Geometrie: Wände als achsparallele Quader ohne Überschneidung.
+     An Ecken und T-Stößen wird die waagerechte Wand verlängert bzw. die stoßende Wand gekürzt,
+     damit alle Wandkronen auf gleicher Höhe nahtlos ineinander übergehen. Über Türen und Öffnungen Stürze bis H. */
+  const SLAB = .22;
+  const bimFaces = (() => {
+    const F = [], horiz = w => w[1] === w[3];
+    const onSeg = (x,y,w) => horiz(w) ? (Math.abs(y-w[1])<1e-6 && x>=Math.min(w[0],w[2])-1e-6 && x<=Math.max(w[0],w[2])+1e-6)
+                                      : (Math.abs(x-w[0])<1e-6 && y>=Math.min(w[1],w[3])-1e-6 && y<=Math.max(w[1],w[3])+1e-6);
+    const isEnd = (x,y,w) => (Math.abs(x-w[0])<1e-6 && Math.abs(y-w[1])<1e-6) || (Math.abs(x-w[2])<1e-6 && Math.abs(y-w[3])<1e-6);
+    // Ende einer Wand: [Verschiebung entlang der Wand nach außen, frei?]
+    const endAdj = (w, x, y) => {
+      for (const o of walls) {
+        if (o === w || horiz(o) === horiz(w) || !onSeg(x,y,o)) continue;
+        if (isEnd(x,y,o) && horiz(w)) return [o[4]/2, false];   // L-Ecke: waagerechte Wand läuft durch
+        return [-o[4]/2, false];                                 // T-Stoß oder senkrechte Wand an L-Ecke: kürzen
+      }
+      return [0, true];
+    };
+    const gapAt = (x,y) => { for (const g of doors.map(d=>[d[0],d[1],d[2],d[3],d[5]]).concat(openings)) if (isEnd(x,y,g)) return g[4]; return H; };
+    const quad = (v, k, n) => F.push({v, k, n});
+    const box = (x0,y0,x1,y1,z0,z1,ends,k) => {
+      // ends: [frei bei x0/y0, frei bei x1/y1] in Wandrichtung; Seitenflächen gegen den Uhrzeigersinn von außen gesehen
+      const along = x1-x0 > y1-y0, zs0 = ends.z || [z1,z1];
+      quad([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]], k, along);           // y0-Seite
+      quad([[x1,y1,z0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1]], k, along);           // y1-Seite
+      if (along) {
+        if (ends[1]) quad([[x1,y0,z0],[x1,y1,z0],[x1,y1,zs0[1]],[x1,y0,zs0[1]]], k, false);
+        if (ends[0]) quad([[x0,y1,z0],[x0,y0,z0],[x0,y0,zs0[0]],[x0,y1,zs0[0]]], k, false);
+      } else {
+        quad([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]], k, false);
+        quad([[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]], k, false);
+      }
+      F.push({v:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], k:'top'});
+    };
+    const boxV = (x0,y0,x1,y1,z0,z1,ends,k) => {
+      // senkrechte Wand: Enden bei y0/y1
+      const zs0 = ends.z || [z1,z1];
+      quad([[x0,y0,z0],[x1,y0,z0],[x1,y0,zs0[0]],[x0,y0,zs0[0]]], k, true);
+      if (!ends[0]) F.pop();
+      quad([[x1,y1,z0],[x0,y1,z0],[x0,y1,zs0[1]],[x1,y1,zs0[1]]], k, true);
+      if (!ends[1]) F.pop();
+      quad([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]], k, false);
+      quad([[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]], k, false);
+      F.push({v:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], k:'top'});
+    };
+    walls.forEach(w => {
+      const t = w[4]/2, a = [Math.min(w[0],w[2]), Math.min(w[1],w[3])], b = [Math.max(w[0],w[2]), Math.max(w[1],w[3])];
+      const [da, fa] = endAdj(w, a[0], a[1]), [db, fb] = endAdj(w, b[0], b[1]);
+      const ends = [fa, fb]; ends.z = [fa ? gapAt(a[0],a[1]) : H, fb ? gapAt(b[0],b[1]) : H];
+      if (horiz(w)) box(a[0]-da, w[1]-t, b[0]+db, w[1]+t, 0, H, ends, 'wall');
+      else boxV(w[0]-t, a[1]-da, w[0]+t, b[1]+db, 0, H, ends, 'wall');
+    });
+    // Stürze über Türen und Öffnungen, Dicke wie die angrenzende Wand
+    doors.map(d=>[d[0],d[1],d[2],d[3],d[5]]).concat(openings).forEach(g => {
+      const host = walls.find(w => horiz(w)===(g[1]===g[3]) && (isEnd(g[0],g[1],w) || isEnd(g[2],g[3],w)));
+      const t = (host ? host[4] : .14)/2, z0 = g[4];
+      if (g[1]===g[3]) {
+        const x0 = Math.min(g[0],g[2]), x1 = Math.max(g[0],g[2]), y = g[1];
+        quad([[x0,y-t,z0],[x1,y-t,z0],[x1,y-t,H],[x0,y-t,H]], 'wall', true);
+        quad([[x1,y+t,z0],[x0,y+t,z0],[x0,y+t,H],[x1,y+t,H]], 'wall', true);
+        quad([[x0,y+t,z0],[x1,y+t,z0],[x1,y-t,z0],[x0,y-t,z0]], 'wall', false); // Sturzunterseite
+        F.push({v:[[x0,y-t,H],[x1,y-t,H],[x1,y+t,H],[x0,y+t,H]], k:'top'});
+      } else {
+        const y0 = Math.min(g[1],g[3]), y1 = Math.max(g[1],g[3]), x = g[0];
+        quad([[x+t,y0,z0],[x+t,y1,z0],[x+t,y1,H],[x+t,y0,H]], 'wall', false);
+        quad([[x-t,y1,z0],[x-t,y0,z0],[x-t,y0,H],[x-t,y1,H]], 'wall', false);
+        quad([[x-t,y0,z0],[x-t,y1,z0],[x+t,y1,z0],[x+t,y0,z0]], 'wall', false);
+        F.push({v:[[x-t,y0,H],[x+t,y0,H],[x+t,y1,H],[x-t,y1,H]], k:'top'});
+      }
+    });
+    // Bodenplatte bündig mit den Außenkanten der Außenwände
+    const o = .18, X0=-o, Y0=-o, X1=14+o, Y1=10+o, Z0=-SLAB;
+    F.push({v:[[X0,Y0,0],[X1,Y0,0],[X1,Y1,0],[X0,Y1,0]], k:'slab', up:true});
+    F.push({v:[[X0,Y0,Z0],[X1,Y0,Z0],[X1,Y0,0],[X0,Y0,0]], k:'slab'});
+    F.push({v:[[X1,Y1,Z0],[X0,Y1,Z0],[X0,Y1,0],[X1,Y1,0]], k:'slab'});
+    F.push({v:[[X1,Y0,Z0],[X1,Y1,Z0],[X1,Y1,0],[X1,Y0,0]], k:'slab'});
+    F.push({v:[[X0,Y1,Z0],[X0,Y0,Z0],[X0,Y0,0],[X0,Y1,0]], k:'slab'});
+    return F;
+  })();
+
   let t0 = performance.now();
   const frame = (now) => {
     const time = (now - t0)/1000;
@@ -1044,26 +1124,28 @@ const P2P_CONFIG = {
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,W,Hc);
 
-    // BIM slab + walls
+    // BIM: Bodenplatte, Wände, Stürze (Flächen nach Tiefe sortiert, Wandkronen zuletzt in einem Ton)
     if (cur.bimA > .01) {
       ctx.globalAlpha = cur.bimA;
-      ctx.fillStyle = rgba(col.acc,.10); ctx.strokeStyle = rgba(col.acc,.5); ctx.lineWidth=1;
-      poly([[-.18,-.18,0],[14.18,-.18,0],[14.18,10.18,0],[-.18,10.18,0]]); ctx.fill(); ctx.stroke();
-      const order = walls.map(w => { const p = proj((w[0]+w[2])/2,(w[1]+w[3])/2,H/2,[0,0,0]); return [p[2], w]; }).sort((a,b)=>b[0]-a[0]);
-      ctx.lineJoin='round';
-      for (const [,w] of order) {
-        const b = wallCorners(w,0), t = wallCorners(w,H*zs===0?0:H);
-        const faces = [[b[0],b[1],t[1],t[0]],[b[1],b[2],t[2],t[1]],[b[2],b[3],t[3],t[2]],[b[3],b[0],t[0],t[3]]];
-        faces.forEach((f,i) => {
-          const p = f.map(v => proj(v[0],v[1],v[2],[0,0,0]));
-          let a=0; for (let j=0;j<4;j++){ const q=p[j], r=p[(j+1)%4]; a += q[0]*r[1]-r[0]*q[1]; }
-          if (a >= 0) return;
-          ctx.beginPath(); p.forEach((q,j)=> j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath();
-          const shade = i%2 ? .82 : .92;
-          ctx.fillStyle = w[5] ? rgba(col.surf.map((c,ix)=>c*shade+col.acc[ix]*(1-shade)*.6),1) : rgba(col.surf.map(c=>c*shade+ (1-shade)*120),1);
-          ctx.fill(); ctx.strokeStyle = rgba(col.ink,.55); ctx.lineWidth=.6; ctx.stroke();
-        });
-        poly(t); ctx.fillStyle = w[5] ? rgba(col.ink,.92) : rgba(col.ink,.75); ctx.fill();
+      ctx.lineJoin = 'round';
+      const shadeOf = (c, k) => rgba(c.map((v,ix) => v*k + col.acc[ix]*(1-k)*.6), 1);
+      const items = [];
+      for (const f of bimFaces) {
+        const p = f.v.map(v => proj(v[0], v[1], v[2]*zs, [0,0,0]));
+        let a = 0; for (let j=0;j<p.length;j++){ const q=p[j], r=p[(j+1)%p.length]; a += q[0]*r[1]-r[0]*q[1]; }
+        if (a >= 0) continue; // Rückseite
+        let d = 0; p.forEach(q => d += q[2]);
+        items.push([d/p.length, f, p]);
+      }
+      // Bodenplatte zuerst, dann Seitenflächen von hinten nach vorn, Kronen zuletzt
+      const rank = f => f.k === 'slab' ? 0 : f.k === 'top' ? 2 : 1;
+      items.sort((A,B) => rank(A[1]) - rank(B[1]) || B[0] - A[0]);
+      for (const [, f, p] of items) {
+        ctx.beginPath(); p.forEach((q,j)=> j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath();
+        if (f.k === 'slab') { ctx.fillStyle = f.up ? rgba(col.acc,.10) : shadeOf(col.surf,.78); ctx.fill(); ctx.strokeStyle = rgba(col.ink,.45); ctx.lineWidth=.6; ctx.stroke(); continue; }
+        if (f.k === 'top') { ctx.fillStyle = rgba(col.ink,.9); ctx.fill(); ctx.strokeStyle = rgba(col.ink,.9); ctx.lineWidth=.5; ctx.stroke(); continue; }
+        ctx.fillStyle = shadeOf(col.surf, f.n ? .9 : .82); ctx.fill();
+        ctx.strokeStyle = rgba(col.ink,.5); ctx.lineWidth=.6; ctx.stroke();
       }
       // window glass
       ctx.strokeStyle = rgba(col.acc,.9); ctx.lineWidth = 1.4;
