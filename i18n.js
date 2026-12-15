@@ -247,6 +247,9 @@ window.P2P_I18N = {
     "CSV · DIN 277 / WoFlV": { en: "CSV · per room", es: "CSV · útil y construida" },
     "Ansprechpartner": { en: "Your contact", es: "Su contacto" },
     "Madrid · Deutsch, English, Español": { en: "Madrid · Deutsch, English, Español", es: "Madrid · Deutsch, English, Español" },
+    "Selbst scannen": { en: "Scan yourself", es: "Escanear uno mismo" },
+    "Noch kein Scan? So scannen Sie selbst mit dem iPhone": { en: "No scan yet? Here is how to scan with your iPhone", es: "¿Aún sin escaneo? Así escanea usted mismo con el iPhone" },
+    "Scan-Anleitung": { en: "Scanning guide", es: "Guía de escaneo" },
     /* Planzeichnungen */
     "Wohnen": { en: "Living", es: "Salón" },
     "Schlafen": { en: "Bedroom", es: "Dormitorio" },
