@@ -10,11 +10,11 @@ window.P2P_I18N = {
 
   meta: {
     de: { title: "points2plans · Punktwolke zu Grundriss",
-          description: "Punktwolke als .ply oder .obj hochladen, nach 48 Stunden Grundrisse als DWG und PDF herunterladen. Festpreis pro Quadratmeter." },
+          description: "Punktwolke als .ply oder .obj hochladen, in 3 Werktagen Grundrisse als DWG und PDF herunterladen, auf Wunsch als BIM-Modell (IFC). Festpreis pro Quadratmeter." },
     en: { title: "points2plans · Point cloud to floor plan",
-          description: "Upload your point cloud as .ply or .obj and download floor plans as DWG and PDF within 3 working days. Fixed price per square metre." },
+          description: "Upload your point cloud as .ply or .obj and download floor plans as DWG and PDF within 3 working days, or a BIM model (IFC) on request. Fixed price per square metre." },
     es: { title: "points2plans · De nube de puntos a plano",
-          description: "Suba su nube de puntos en .ply u .obj y descargue en 3 días laborables sus plantas en DWG y PDF. Precio fijo por metro cuadrado." }
+          description: "Suba su nube de puntos en .ply u .obj y descargue en 3 días laborables sus plantas en DWG y PDF o, si lo desea, un modelo BIM (IFC). Precio fijo por metro cuadrado." }
   },
 
   /* Statische Texte: Schlüssel = deutscher Text aus index.html */
@@ -35,7 +35,6 @@ window.P2P_I18N = {
     "Punktwolke": { en: "Point cloud", es: "Nube de puntos" },
     "Grundriss": { en: "Floor plan", es: "Planta" },
     "Ziehen zum Drehen": { en: "Drag to rotate", es: "Arrastre para girar" },
-    "Altbau, 3. OG · Berlin-Prenzlauer Berg": { en: "Period flat, 3rd floor · Berlin-Prenzlauer Berg", es: "Edificio antiguo, 3.ª planta · Berlín-Prenzlauer Berg" },
     "Lieferzeit": { en: "Turnaround", es: "Plazo" },
     "Genauigkeit": { en: "Accuracy", es: "Precisión" },
     "Ab": { en: "From", es: "Desde" },
@@ -113,7 +112,6 @@ window.P2P_I18N = {
     "Druckfertige Pläne mit Schriftfeld, Nordpfeil und Maßstab. Für Bauantrag, Exposé und alle, die keine CAD-Software haben.":
       { en: "Print-ready drawings with title block, north arrow and scale. For planning applications, listings and anyone without CAD software.",
         es: "Planos listos para imprimir con cajetín, flecha norte y escala. Para licencias, anuncios inmobiliarios y quien no tenga software CAD." },
-    "Ein Preis pro Quadratmeter. Keine Angebote, kein Warten.": { en: "One price per square metre. No quotes, no waiting.", es: "Un precio por metro cuadrado. Sin presupuestos, sin esperas." },
     "Leistung": { en: "Service", es: "Servicio" },
     "Lieferung": { en: "Delivery", es: "Entrega" },
     "pro m² BGF": { en: "per m² GFA", es: "por m² construido" },
@@ -125,7 +123,6 @@ window.P2P_I18N = {
     "1,60 €": { en: "€1.60", es: "1,60 €" },
     "zusätzlich Treppen, Stützen, Laibungen": { en: "plus stairs, columns, reveals", es: "además escaleras, pilares, jambas" },
     "2,40 €": { en: "€2.40", es: "2,40 €" },
-    "Mindestauftrag 190 € netto. Ab 500 m² 15 % Rabatt. Express in 2 Werktagen: +50 %. Alle Preise zzgl. MwSt.": { en: "Minimum order €190 net. 15 % off from 500 m². Express in 2 working days: +50 %. All prices excl. VAT.", es: "Pedido mínimo 190 € netos. 15 % de descuento a partir de 500 m². Exprés en 2 días laborables: +50 %. Todos los precios sin IVA." },
     "3 Werktage": { en: "3 working days", es: "3 días laborables" },
     "+2 Werktage": { en: "+2 working days", es: "+2 días laborables" },
     "nach Termin": { en: "by appointment", es: "con cita" },
@@ -159,11 +156,6 @@ window.P2P_I18N = {
     "Impressum": { en: "Legal notice", es: "Aviso legal" },
     "Datenschutz": { en: "Privacy", es: "Privacidad" },
     /* 2D-Version */
-    "Scan-to-Plan \u00a0/\u00a0 2D-Bestandspläne": { en: "Scan-to-Plan \u00a0/\u00a0 2D as-built drawings", es: "Scan-to-Plan \u00a0/\u00a0 planos 2D del estado actual" },
-    "Scan-to-Plan · 2D-Bestandspläne": { en: "Scan-to-Plan · 2D as-built drawings", es: "Scan-to-Plan · planos 2D del estado actual" },
-    "Laden Sie Ihre Punktwolke als .ply oder .obj hoch. Drei Werktage später liegen Ihre Grundrisse als DWG und PDF zum Download bereit.":
-      { en: "Upload your point cloud as .ply or .obj. Three working days later, your floor plans are ready to download as DWG and PDF.",
-        es: "Suba su nube de puntos en .ply u .obj. Tres días laborables después, sus plantas están listas para descargar en DWG y PDF." },
     "Animierte Punktwolke einer Wohnung, die sich in einen Grundriss verwandelt":
       { en: "Animated point cloud of a flat that turns into a floor plan", es: "Nube de puntos animada de una vivienda que se convierte en planta" },
     "Eine Datei hochladen, fertige Pläne zurückbekommen.": { en: "Upload one file, get finished drawings back.", es: "Suba un archivo, reciba planos terminados." },
@@ -176,14 +168,7 @@ window.P2P_I18N = {
     "Wände, Türen, Fenster und Treppen werden sauber nachgezeichnet und bemaßt, nicht automatisch nachgespurt.":
       { en: "Walls, doors, windows and stairs are drawn cleanly and dimensioned, not auto-traced.",
         es: "Muros, puertas, ventanas y escaleras se dibujan y acotan con cuidado, sin calco automático." },
-    "DWG und PDF stehen bereit, dazu ein Raumbuch mit Flächen als CSV.":
-      { en: "DWG and PDF are ready, plus a room schedule with areas as CSV.", es: "DWG y PDF listos, junto con un cuadro de superficies en CSV." },
-    "Demnächst": { en: "Coming soon", es: "Próximamente" },
     "IFC · BIM": { en: "IFC · BIM", es: "IFC · BIM" },
-    "in Vorbereitung": { en: "in preparation", es: "en preparación" },
-    "3D-Modelle für Revit, Archicad und Vectorworks sind in Vorbereitung. Schreiben Sie uns, wenn Sie Interesse haben.":
-      { en: "3D models for Revit, Archicad and Vectorworks are in preparation. Write to us if you are interested.",
-        es: "Los modelos 3D para Revit, Archicad y Vectorworks están en preparación. Escríbanos si le interesa." },
     "Schnitte & Ansichten": { en: "Sections & elevations", es: "Secciones y alzados" },
     "Aufpreis, 2 Schnitte und 4 Ansichten, mindestens 120 €": { en: "surcharge, 2 sections and 4 elevations, at least €120", es: "suplemento, 2 secciones y 4 alzados, mínimo 120 €" },
     "+0,60 €": { en: "+€0.60", es: "+0,60 €" },
@@ -201,7 +186,6 @@ window.P2P_I18N = {
     "EU": { en: "EU", es: "UE" },
     "EU · DSGVO": { en: "EU · GDPR", es: "UE · RGPD" },
     "Link von WeTransfer, Dropbox oder Google Drive einfügen.": { en: "Paste a link from WeTransfer, Dropbox or Google Drive.", es: "Pegue un enlace de WeTransfer, Dropbox o Google Drive." },
-    "Wir melden uns innerhalb eines Werktags mit Festpreis und Liefertermin. Hochgeladene Scans löschen wir automatisch nach 6 Monaten.": { en: "We reply within one working day with a fixed price and delivery date. Uploaded scans are deleted automatically after 6 months.", es: "Le respondemos en un día laborable con precio fijo y fecha de entrega. Los escaneos subidos se eliminan automáticamente a los 6 meses." },
     "Anfrage schreiben": { en: "Write request", es: "Escribir solicitud" },
     "Neue Anfrage": { en: "New request", es: "Nueva solicitud" },
     "Schließen": { en: "Close", es: "Cerrar" },
@@ -226,6 +210,43 @@ window.P2P_I18N = {
     "Anfrage senden": { en: "Send request", es: "Enviar solicitud" },
     "Anfrage ist angekommen.": { en: "Request received.", es: "Solicitud recibida." },
     "Danke. Wir melden uns innerhalb eines Werktags mit Festpreis und Liefertermin.": { en: "Thank you. We reply within one working day with a fixed price and delivery date.", es: "Gracias. Le respondemos en un día laborable con precio fijo y fecha de entrega." },
+    /* Korrekturen Dez 2026: Beispiel Madrid, BIM LOD 200, Flächenliste, Kontakt */
+    "Beispiel · Altbau, 3. OG · Madrid-Chamberí": { en: "Example · period flat, 3rd floor · Madrid-Chamberí", es: "Ejemplo · edificio antiguo, 3.ª planta · Madrid-Chamberí" },
+    "Scaniverse · iPhone Pro · 140 m²": { en: "Scaniverse · iPhone Pro · 140 m²", es: "Scaniverse · iPhone Pro · 140 m²" },
+    "Scan-to-Plan  /  Bestandspläne & BIM": { en: "Scan-to-Plan  /  as-built drawings & BIM", es: "Scan-to-Plan  /  planos del estado actual y BIM" },
+    "Scan-to-Plan · Bestandspläne & BIM": { en: "Scan-to-Plan · as-built drawings & BIM", es: "Scan-to-Plan · planos del estado actual y BIM" },
+    "Laden Sie Ihre Punktwolke als .ply oder .obj hoch. Drei Werktage später liegen Ihre Grundrisse als DWG und PDF zum Download bereit, auf Wunsch auch als BIM-Modell (IFC).":
+      { en: "Upload your point cloud as .ply or .obj. Three working days later, your floor plans are ready to download as DWG and PDF, and as a BIM model (IFC) on request.",
+        es: "Suba su nube de puntos en .ply u .obj. Tres días laborables después, sus plantas están listas para descargar en DWG y PDF y, si lo desea, también como modelo BIM (IFC)." },
+    "Den Preis sehen Sie sofort im Rechner. Nach Prüfung Ihres Scans bestätigen wir ihn innerhalb eines Werktags verbindlich, mit Liefertermin. Hochgeladene Scans löschen wir automatisch nach 6 Monaten.":
+      { en: "You see the price right away in the calculator. Once we have checked your scan, we confirm it within one working day, together with the delivery date. Uploaded scans are deleted automatically after 6 months.",
+        es: "Ve el precio al instante en la calculadora. Tras revisar su escaneo, se lo confirmamos en un día laborable junto con la fecha de entrega. Los escaneos subidos se eliminan automáticamente a los 6 meses." },
+    "BIM · LOD 200": { en: "BIM · LOD 200", es: "BIM · LOD 200" },
+    "Extras": { en: "Extras", es: "Extras" },
+    "Flächenliste": { en: "Area schedule", es: "Cuadro de superficies" },
+    "DIN 277 / WoFlV · +0,30 €/m²": { en: "per room, CSV · +€0.30/m²", es: "útil y construida · +0,30 €/m²" },
+    "DWG und PDF stehen bereit, auf Wunsch auch das IFC-Modell und eine Flächenliste.":
+      { en: "DWG and PDF are ready, plus the IFC model and an area schedule if ordered.",
+        es: "DWG y PDF listos y, si lo ha pedido, también el modelo IFC y el cuadro de superficies." },
+    "BIM-Modell": { en: "BIM model", es: "Modelo BIM" },
+    "IFC 4 · LOD 200": { en: "IFC 4 · LOD 200", es: "IFC 4 · LOD 200" },
+    "3D-Modell mit Wänden, Decken, Öffnungen, Treppen und Räumen als echte Bauteile. Öffnet in Revit, Archicad, Vectorworks und jedem IFC-Viewer. LOD 300 auf Anfrage.":
+      { en: "3D model with walls, slabs, openings, stairs and spaces as real elements. Opens in Revit, Archicad, Vectorworks and any IFC viewer. LOD 300 on request.",
+        es: "Modelo 3D con muros, forjados, huecos, escaleras y espacios como elementos reales. Se abre en Revit, Archicad, Vectorworks y cualquier visor IFC. LOD 300 bajo consulta." },
+    "Ein Preis pro Quadratmeter. Den Endpreis sehen Sie sofort.": { en: "One price per square metre. You see the total right away.", es: "Un precio por metro cuadrado. Ve el precio final al instante." },
+    "BIM-Modell LOD 200": { en: "BIM model LOD 200", es: "Modelo BIM LOD 200" },
+    "IFC 4: Wände, Decken, Öffnungen, Treppen, Räume. LOD 300 auf Anfrage": { en: "IFC 4: walls, slabs, openings, stairs, spaces. LOD 300 on request", es: "IFC 4: muros, forjados, huecos, escaleras, espacios. LOD 300 bajo consulta" },
+    "5 Werktage": { en: "5 working days", es: "5 días laborables" },
+    "3,50 €": { en: "€3.50", es: "3,50 €" },
+    "Aufpreis, Raumflächen nach DIN 277 oder WoFlV als CSV": { en: "Surcharge, room areas per room as CSV", es: "Suplemento, superficies útiles y construidas por estancia en CSV" },
+    "ohne Aufschlag": { en: "no extra time", es: "sin plazo extra" },
+    "+0,30 €": { en: "+€0.30", es: "+0,30 €" },
+    "Mindestauftrag 190 € netto. Ab 1.000 m² 10 % Rabatt, ab 3.000 m² 20 %. Express in 2 Werktagen: +50 %. Alle Preise zzgl. MwSt.":
+      { en: "Minimum order €190 net. 10 % off from 1,000 m², 20 % from 3,000 m². Express in 2 working days: +50 %. All prices excl. VAT.",
+        es: "Pedido mínimo 190 € sin IVA. 10 % de descuento desde 1.000 m², 20 % desde 3.000 m². Exprés en 2 días laborables: +50 %. Precios sin IVA." },
+    "CSV · DIN 277 / WoFlV": { en: "CSV · per room", es: "CSV · útil y construida" },
+    "Ansprechpartner": { en: "Your contact", es: "Su contacto" },
+    "Madrid · Deutsch, English, Español": { en: "Madrid · Deutsch, English, Español", es: "Madrid · Deutsch, English, Español" },
     /* Planzeichnungen */
     "Wohnen": { en: "Living", es: "Salón" },
     "Schlafen": { en: "Bedroom", es: "Dormitorio" },
@@ -269,8 +290,9 @@ window.P2P_I18N = {
       scopePlan: "Grundrisse",
       scopeFull: "+ Schnitte & Ansichten",
       rooms: ["Wohnen", "Schlafen", "Flur", "Bad", "Küche", "Arbeiten"],
-      ro: { cloud: ["Eingang · .ply", "2.418.930 Punkte · ±4 mm"], plan: ["Ausgabe · .dwg / .pdf", "Grundriss 1:50 · 140,0 m² BGF"], bim: ["Ausgabe · .ifc"] },
-      sampleMeta: " · 2.418.930 Punkte · Beispieldatei",
+      ro: { cloud: ["Eingang · .ply", "1.284.600 Punkte · ±2 cm"], plan: ["Ausgabe · .dwg / .pdf", "Grundriss 1:50 · 140,0 m² BGF"], bim: ["Ausgabe · .ifc"] },
+      sampleMeta: " · 1.284.600 Punkte · Beispieldatei",
+      areaList: "Flächenliste",
       ready: " · bereit",
       errFormat: n => `„${n}“ hat ein Format, das wir nicht annehmen. Möglich sind .ply, .obj, .mtl, .jpg, .png und .zip.`,
       errSize: "Die Datei ist größer als 20 GB. Teilen Sie den Scan nach Geschossen auf.",
@@ -301,8 +323,9 @@ window.P2P_I18N = {
       scopePlan: "Floor plans",
       scopeFull: "+ sections & elevations",
       rooms: ["Living", "Bedroom", "Hall", "Bath", "Kitchen", "Study"],
-      ro: { cloud: ["Input · .ply", "2,418,930 points · ±4 mm"], plan: ["Output · .dwg / .pdf", "Floor plan 1:50 · 140.0 m² GFA"], bim: ["Output · .ifc"] },
-      sampleMeta: " · 2,418,930 points · sample file",
+      ro: { cloud: ["Input · .ply", "1,284,600 points · ±2 cm"], plan: ["Output · .dwg / .pdf", "Floor plan 1:50 · 140.0 m² GFA"], bim: ["Output · .ifc"] },
+      sampleMeta: " · 1,284,600 points · sample file",
+      areaList: "Area schedule",
       ready: " · ready",
       errFormat: n => `“${n}” has a format we cannot accept. Allowed: .ply, .obj, .mtl, .jpg, .png and .zip.`,
       errSize: "The file is larger than 20 GB. Split the scan by floor.",
@@ -333,8 +356,9 @@ window.P2P_I18N = {
       scopePlan: "Plantas",
       scopeFull: "+ secciones y alzados",
       rooms: ["Salón", "Dormitorio", "Pasillo", "Baño", "Cocina", "Estudio"],
-      ro: { cloud: ["Entrada · .ply", "2.418.930 puntos · ±4 mm"], plan: ["Salida · .dwg / .pdf", "Planta 1:50 · 140,0 m² construidos"], bim: ["Salida · .ifc"] },
-      sampleMeta: " · 2.418.930 puntos · archivo de ejemplo",
+      ro: { cloud: ["Entrada · .ply", "1.284.600 puntos · ±2 cm"], plan: ["Salida · .dwg / .pdf", "Planta 1:50 · 140,0 m² construidos"], bim: ["Salida · .ifc"] },
+      sampleMeta: " · 1.284.600 puntos · archivo de ejemplo",
+      areaList: "Cuadro de superficies",
       ready: " · listo",
       errFormat: n => `«${n}» tiene un formato que no aceptamos. Se admiten .ply, .obj, .mtl, .jpg, .png y .zip.`,
       errSize: "El archivo supera los 20 GB. Divida el escaneo por plantas.",

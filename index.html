@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>points2plans · Punktwolke zu Grundriss</title>
-<meta name="description" content="Punktwolke als .ply oder .obj hochladen, nach 48 Stunden Grundrisse als DWG und PDF herunterladen. Festpreis pro Quadratmeter.">
+<meta name="description" content="Punktwolke als .ply oder .obj hochladen, in 3 Werktagen Grundrisse als DWG und PDF herunterladen, auf Wunsch als BIM-Modell (IFC). Festpreis pro Quadratmeter.">
 <meta name="theme-color" content="#ECEDEA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="points2plans">
@@ -437,6 +437,12 @@ dl.spec dd{text-align:right; font-family:var(--f-mono); font-size:.8rem}
 .closing h2{grid-column:1/10; margin:0; font-family:var(--f-display); font-weight:250; font-variation-settings:"wdth" 125; font-size:clamp(2.4rem,6.4vw,6rem); line-height:.95; letter-spacing:-.045em; text-wrap:balance}
 .closing .btn{grid-column:10/-1; justify-self:end}
 @media (max-width:860px){ .closing h2,.closing .btn{grid-column:1/-1; justify-self:start} }
+.contact{display:grid; grid-template-columns:repeat(12,1fr); gap:var(--s0) var(--s1); align-items:baseline; border-top:1px solid var(--rule); padding-block:var(--s2)}
+.contact .label{grid-column:1/4}
+.contact div{grid-column:4/9; display:flex; flex-direction:column; gap:.2rem}
+.contact div span{color:var(--mute)}
+.contact a{grid-column:9/-1; justify-self:end; color:var(--ink)}
+@media (max-width:860px){ .contact .label,.contact div,.contact a{grid-column:1/-1; justify-self:start} }
 footer{border-top:1px solid var(--ink); padding-block:var(--s1) var(--s3); display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3); justify-content:space-between; color:var(--mute)}
 footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
 
@@ -485,27 +491,27 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
   </nav>
 
   <div class="viewer" id="viewer">
-    <canvas id="cv" aria-label="Animierte Punktwolke einer Wohnung, die sich in einen Grundriss verwandelt" role="img"></canvas>
+    <canvas id="cv" aria-label="Animierte Punktwolke einer Wohnung, die sich in einen Grundriss und ein BIM-Modell verwandelt" role="img"></canvas>
     <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
     <div class="modes" role="group" aria-label="Ansicht wählen">
       <button type="button" data-mode="cloud" aria-pressed="true">Punktwolke</button>
       <button type="button" data-mode="plan" aria-pressed="false">Grundriss</button>
-      <!-- 3D später wieder einschalten: <button type="button" data-mode="bim" aria-pressed="false">BIM</button> -->
+      <button type="button" data-mode="bim" aria-pressed="false">BIM</button>
     </div>
     <span class="hint mono">Ziehen zum Drehen</span>
     <div class="readout">
       <span class="label" id="ro-k">Eingang · .ply</span>
-      <span class="big" id="ro-v">2.418.930 Punkte · ±4 mm</span>
+      <span class="big" id="ro-v">1.284.600 Punkte · ±2 cm</span>
     </div>
-    <div class="coords mono" id="coords">Altbau, 3. OG · Berlin-Prenzlauer Berg<br>Station 03 · X 4.500 · Y 3.000 · Z 1.500</div>
+    <div class="coords mono" id="coords">Beispiel · Altbau, 3. OG · Madrid-Chamberí<br>Scaniverse · iPhone Pro · 140 m²</div>
   </div>
   </div>
 
   <header class="hero">
-    <span class="eyebrow label">Scan-to-Plan &nbsp;/&nbsp; 2D-Bestandspläne</span>
+    <span class="eyebrow label">Scan-to-Plan &nbsp;/&nbsp; Bestandspläne &amp; BIM</span>
     <h1>Aus <em>Punkten</em> werden Pläne<span class="dot">.</span></h1>
     <div class="lede">
-      <p>Laden Sie Ihre Punktwolke als .ply oder .obj hoch. Drei Werktage später liegen Ihre Grundrisse als DWG und PDF zum Download bereit.</p>
+      <p>Laden Sie Ihre Punktwolke als .ply oder .obj hoch. Drei Werktage später liegen Ihre Grundrisse als DWG und PDF zum Download bereit, auf Wunsch auch als BIM-Modell (IFC).</p>
       <div class="ctas">
         <a class="btn accent" href="#upload" data-mail>Punktwolke senden</a>
         <a class="btn ghost" href="#formate">Beispiele ansehen</a>
@@ -543,15 +549,16 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
           <div class="way"><strong>Bis 20 GB</strong><span>Datei direkt hier hochladen, mit Fortschrittsanzeige.</span></div>
           <div class="way"><strong>Lieber per Link?</strong><span>Link von WeTransfer, Dropbox oder Google Drive einfügen.</span></div>
         </div>
-        <p class="note">Wir melden uns innerhalb eines Werktags mit Festpreis und Liefertermin. Hochgeladene Scans löschen wir automatisch nach 6 Monaten.</p>
+        <p class="note">Den Preis sehen Sie sofort im Rechner. Nach Prüfung Ihres Scans bestätigen wir ihn innerhalb eines Werktags verbindlich, mit Liefertermin. Hochgeladene Scans löschen wir automatisch nach 6 Monaten.</p>
       </div>
 
       <form class="cfg" id="cfg" novalidate>
         <fieldset>
           <legend class="label">Ausgabe</legend>
-          <div class="opts two">
+          <div class="opts">
             <label class="opt"><input type="checkbox" id="o-dwg" name="out" value="dwg" checked><span>DWG<small>2018 · 2D</small></span></label>
             <label class="opt"><input type="checkbox" id="o-pdf" name="out" value="pdf" checked><span>PDF<small>PDF/A · Plansatz</small></span></label>
+            <label class="opt"><input type="checkbox" id="o-ifc" name="out" value="ifc"><span>IFC<small>BIM · LOD 200</small></span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -559,6 +566,12 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
           <div class="opts two">
             <label class="opt"><input type="radio" id="scope-plan" name="scope" value="plan" checked><span>Grundrisse<small>alle Geschosse</small></span></label>
             <label class="opt"><input type="radio" id="scope-full" name="scope" value="full"><span>+ Schnitte &amp; Ansichten<small>2 Schnitte, 4 Ansichten</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">Extras</legend>
+          <div class="opts two">
+            <label class="opt"><input type="checkbox" id="o-area" name="extra" value="area"><span>Flächenliste<small>DIN 277 / WoFlV · +0,30 €/m²</small></span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -607,7 +620,7 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
       <li><span class="n">01</span><h3>Hochladen</h3><p>Exportieren Sie die registrierte Punktwolke aus Ihrer Scan-Software als .ply oder .obj.</p><span class="t label">Sie · 5 min</span></li>
       <li><span class="n">02</span><h3>Prüfen</h3><p>Wir prüfen Dichte, Registrierung und Abdeckung und melden Lücken, bevor modelliert wird.</p><span class="t label">points2plans · 2 h</span></li>
       <li><span class="n">03</span><h3>Zeichnen</h3><p>Wände, Türen, Fenster und Treppen werden sauber nachgezeichnet und bemaßt, nicht automatisch nachgespurt.</p><span class="t label">points2plans · 1–2 Tage</span></li>
-      <li><span class="n">04</span><h3>Herunterladen</h3><p>DWG und PDF stehen bereit, dazu ein Raumbuch mit Flächen als CSV.</p><span class="t label">Sie · 1 Klick</span></li>
+      <li><span class="n">04</span><h3>Herunterladen</h3><p>DWG und PDF stehen bereit, auf Wunsch auch das IFC-Modell und eine Flächenliste.</p><span class="t label">Sie · 1 Klick</span></li>
     </ol>
   </section>
 
@@ -659,9 +672,9 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
         <h3>PDF <span class="mono">PDF/A-1b · A3 / A1</span></h3>
         <p>Druckfertige Pläne mit Schriftfeld, Nordpfeil und Maßstab. Für Bauantrag, Exposé und alle, die keine CAD-Software haben.</p>
       </article>
-      <article class="fmt soon">
+      <article class="fmt">
         <div class="art">
-          <span class="label">Demnächst</span>
+          <span class="label">BIM-Modell</span>
           <svg viewBox="0 0 200 150" aria-label="Axonometrische Darstellung eines BIM-Modells">
             <defs>
               <pattern id="bim-hatch" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="1.5" class="bim-cut-bg"/><path d="M0 0V1.5" class="bim-hatch"/></pattern>
@@ -726,8 +739,8 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
             <text x="8" y="142" class="svg-text">IfcWall ×31 · IfcDoor ×5 · IfcWindow ×6</text>
           </svg>
         </div>
-        <h3>IFC · BIM <span class="mono">in Vorbereitung</span></h3>
-        <p>3D-Modelle für Revit, Archicad und Vectorworks sind in Vorbereitung. Schreiben Sie uns, wenn Sie Interesse haben.</p>
+        <h3>IFC · BIM <span class="mono">IFC 4 · LOD 200</span></h3>
+        <p>3D-Modell mit Wänden, Decken, Öffnungen, Treppen und Räumen als echte Bauteile. Öffnet in Revit, Archicad, Vectorworks und jedem IFC-Viewer. LOD 300 auf Anfrage.</p>
       </article>
     </div>
   </section>
@@ -736,7 +749,7 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
   <section id="preise">
     <div class="sec-head">
       <span class="label">Preise</span>
-      <h2>Ein Preis pro Quadratmeter. Keine Angebote, kein Warten.</h2>
+      <h2>Ein Preis pro Quadratmeter. Den Endpreis sehen Sie sofort.</h2>
     </div>
     <div class="split">
       <div class="tbl-wrap">
@@ -745,11 +758,13 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
           <tbody>
             <tr><td><strong>PDF-Plansatz</strong><span class="sub">Grundrisse, 1:50 oder 1:100</span></td><td class="mono">3 Werktage</td><td class="p">1,50 €</td></tr>
             <tr><td><strong>DWG + PDF</strong><span class="sub">Grundrisse auf sauberen Layern, PDF inklusive</span></td><td class="mono">3 Werktage</td><td class="p">2,00 €</td></tr>
+            <tr><td><strong>BIM-Modell LOD 200</strong><span class="sub">IFC 4: Wände, Decken, Öffnungen, Treppen, Räume. LOD 300 auf Anfrage</span></td><td class="mono">5 Werktage</td><td class="p">3,50 €</td></tr>
             <tr><td><strong>Schnitte &amp; Ansichten</strong><span class="sub">Aufpreis, 2 Schnitte und 4 Ansichten, mindestens 120 €</span></td><td class="mono">+2 Werktage</td><td class="p">+1,50 €</td></tr>
+            <tr><td><strong>Flächenliste</strong><span class="sub">Aufpreis, Raumflächen nach DIN 277 oder WoFlV als CSV</span></td><td class="mono">ohne Aufschlag</td><td class="p">+0,30 €</td></tr>
             <tr><td><strong>Scan vor Ort</strong><span class="sub">Pauschal · Madrid, bis 150 m², Anfahrt inklusive</span></td><td class="mono">nach Termin</td><td class="p">160 €</td></tr>
           </tbody>
         </table>
-        <p class="note" style="margin-top:var(--s0)">Mindestauftrag 190 € netto. Ab 500 m² 15 % Rabatt. Express in 2 Werktagen: +50 %. Alle Preise zzgl. MwSt.</p>
+        <p class="note" style="margin-top:var(--s0)">Mindestauftrag 190 € netto. Ab 1.000 m² 10 % Rabatt, ab 3.000 m² 20 %. Express in 2 Werktagen: +50 %. Alle Preise zzgl. MwSt.</p>
       </div>
       <div>
         <dl class="spec">
@@ -758,7 +773,7 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
           <dt>Min. Punktdichte</dt><dd>1 Pkt / 5 mm</dd>
           <dt>Zeichengenauigkeit</dt><dd>±2–5 cm, je nach Scan</dd>
           <dt>Koordinatensystem</dt><dd>lokal · ETRS89 / UTM</dd>
-          <dt>Raumbuch</dt><dd>CSV · DIN 277</dd>
+          <dt>Flächenliste</dt><dd>CSV · DIN 277 / WoFlV</dd>
           <dt>Datenhaltung</dt><dd>EU · DSGVO</dd>
         </dl>
       </div>
@@ -770,13 +785,20 @@ footer .cols{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s3)}
     <a class="btn accent" href="#upload" data-mail>Punktwolke senden</a>
   </div>
 
+  <div class="contact">
+    <span class="label">Ansprechpartner</span>
+    <div><strong>René Kusnawijaya</strong><span>Madrid · Deutsch, English, Español</span></div>
+    <a class="mono" href="mailto:hello@points2plans.com">hello@points2plans.com</a>
+  </div>
+
   <footer>
     <span class="logo" style="font-size:.95rem">
       <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--accent)"><circle cx="2.5" cy="2.5" r="1.25" opacity=".4"/><circle cx="7.75" cy="2.5" r="1.45" opacity=".65"/><circle cx="2.5" cy="7.75" r="1.45" opacity=".65"/><circle cx="13" cy="2.5" r="1.45" opacity=".65"/><circle cx="2.5" cy="13" r="1.45" opacity=".65"/><circle cx="7.75" cy="7.75" r="1.7" opacity=".9"/></g><path d="M13 13H21.5V21.5H13Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="13" cy="13" r="2.1" fill="var(--accent)"/></svg>
       <span>points<b>2</b>plans</span>
     </span>
     <div class="cols mono">
-      <span>Scan-to-Plan · 2D-Bestandspläne</span>
+      <span>Scan-to-Plan · Bestandspläne &amp; BIM</span>
+      <a href="mailto:hello@points2plans.com">hello@points2plans.com</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
       <span>© <span id="yr">2026</span> points2plans</span>
@@ -1166,7 +1188,7 @@ const P2P_CONFIG = {
   };
   let auto = !reduce;
   btns.forEach(b => b.addEventListener('click', () => { auto = false; setMode(b.dataset.mode); }));
-  const order = ['cloud','plan']; // 3D später: ['cloud','plan','bim']
+  const order = ['cloud','plan','bim'];
   setInterval(() => { if (auto && performance.now()-lastInteract > 4000) setMode(order[(order.indexOf(mode)+1)%order.length]); }, 5200);
 
   /* ================= Anfrage ================= */
@@ -1178,16 +1200,21 @@ const P2P_CONFIG = {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   // Preise netto: DWG enthält das PDF. Siehe Preistabelle im Abschnitt #preise.
-  const rates = {pdf:1.5, dwg:2, full:1.5}, MIN = 190, FULL_MIN = 120, SITE = 160, BULK_AREA = 500, BULK = .15;
+  const rates = {pdf:1.5, dwg:2, ifc:3.5, full:1.5, area:.3}, MIN = 190, FULL_MIN = 120, SITE = 160;
+  // Mengenrabatt wie in der B2B-Preisliste: −10 % ab 1.000 m², −20 % ab 3.000 m²
+  const bulk = a => a >= 3000 ? .2 : a >= 1000 ? .1 : 0;
   const eur = (n, d=0) => n.toLocaleString(D.locale,{style:'currency', currency:'EUR', minimumFractionDigits:d, maximumFractionDigits:d});
   let quote = {};
   const calc = () => {
     const area = Math.max(0, +$('area-in').value || 0);
     const full = $('scope-full').checked;
+    const ifc = $('o-ifc').checked, flaeche = $('o-area').checked;
     let r = 0, rf = 0, days = 3;
     if ($('o-dwg').checked) r = rates.dwg; else if ($('o-pdf').checked) r = rates.pdf;
+    if (ifc) { r += rates.ifc; days = 5; }
+    if (r && flaeche) r += rates.area;
     if (r && full) { rf = rates.full; days += 2; }
-    const k = area >= BULK_AREA ? 1 - BULK : 1;
+    const k = 1 - bulk(area);
     r = Math.round(r * k * 100) / 100; rf = Math.round(rf * k * 100) / 100;
     const site = $('scan-site').checked;
     const price = r ? Math.max(MIN, area*r) + (rf ? Math.max(FULL_MIN, area*rf) : 0) + (site ? SITE : 0) : 0;
@@ -1197,7 +1224,7 @@ const P2P_CONFIG = {
     const d = new Date(); let n = days; while (n) { d.setDate(d.getDate()+1); if (d.getDay()%6) n--; }
     $('due').textContent = $('scan-site').checked ? D.dueAfterScan(days) : D.dueBy + d.toLocaleDateString(D.locale,{weekday:'short', day:'2-digit', month:'2-digit'});
     $('go').disabled = !r;
-    quote = { area, full, price, site, formats: [$('o-dwg').checked && 'DWG', $('o-pdf').checked && 'PDF'].filter(Boolean),
+    quote = { area, full, price, site, flaeche: r && flaeche, formats: [$('o-dwg').checked && 'DWG', $('o-pdf').checked && 'PDF', ifc && 'IFC'].filter(Boolean),
               scale: document.querySelector('[name=scale]:checked').value };
   };
   $('cfg').addEventListener('input', calc); calc();
@@ -1206,7 +1233,7 @@ const P2P_CONFIG = {
   const dlg = $('mail'), form = $('mail-form'), attIn = $('att-in');
   let files = [], sending = false;
   const specChips = () => {
-    const q = quote, parts = [q.formats.join(' + ') || '–', q.full ? D.scopeFull : D.scopePlan, '1:' + q.scale, num(q.area, 0) + ' m²'].concat(q.site ? [D.scanSite] : []);
+    const q = quote, parts = [q.formats.join(' + ') || '–', q.full ? D.scopeFull : D.scopePlan, '1:' + q.scale, num(q.area, 0) + ' m²'].concat(q.flaeche ? [D.areaList] : [], q.site ? [D.scanSite] : []);
     $('m-spec').innerHTML = parts.map(p => `<span class="chip">${esc(p)}</span>`).join('') + `<span class="chip total">≈ ${esc(eur(q.price))} ${esc(D.net)}</span>`;
     $('m-subject').value = `${D.subject} · ${num(q.area,0)} m² · ${q.formats.join('+')}`;
   };
@@ -1332,7 +1359,7 @@ const P2P_CONFIG = {
     showErr(''); calc(); specChips();
     $('h-subject').value = $('m-subject').value;
     $('h-spec').value = [quote.formats.join(' + '), quote.full ? 'Grundrisse + Schnitte & Ansichten' : 'Grundrisse', '1:' + quote.scale,
-      quote.area + ' m²', quote.site ? 'Scan vor Ort (Madrid)' : 'Selbstscan', '≈ ' + Math.round(quote.price) + ' € netto'].join(' · ');
+      quote.area + ' m²'].concat(quote.flaeche ? ['Flächenliste'] : [], [quote.site ? 'Scan vor Ort (Madrid)' : 'Selbstscan', '≈ ' + Math.round(quote.price) + ' € netto']).join(' · ');
     $('h-lang').value = lang;
     sending = true; $('mail-send').classList.add('sending'); $('mail-send-t').textContent = D.sending;
 
